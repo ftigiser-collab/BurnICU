@@ -1,6 +1,6 @@
 # BurnICU — V1 Schicht- und Übergabeliste
 
-Version 3.28.3 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
+Version 3.28.4 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
 Adresse: https://ftigiser-collab.github.io/BurnICU/
 
 Daten bleiben ausschließlich lokal auf dem Gerät (Browserspeicher). Arbeitsdokument, keine Patientenakte — Aliasnamen verwenden.
@@ -14,6 +14,12 @@ Die Dateien sind kein Installationspaket — installiert wird die App erst von d
    `index.html`, `sw.js`, `version.json`, `manifest.webmanifest`, `v1-alt.html`, `README.md`
    Gleichnamige Dateien werden ersetzt. Der Ordner `icons/` bleibt unverändert, er ist schon im Repo.
 3. „Commit changes“. Nach 1–2 Minuten ist die neue Version unter der Adresse oben online (Settings → Pages: Branch `main`, `/ (root)`).
+
+## Neu in 3.28.4
+
+- **Hydromorphon als Standard-Analgetikum:** in Shorti unter Analgesie Schnellwahl „Hydromorphon retard 2 / 4 / 8 mg 1-0-1“ und „akut 1,3 mg b. B.“ (verschwindet, sobald angesetzt); Hydromorphon zusätzlich in den Schmerz-Chips (Neuro), den Medikamenten-Chips und der Analgosedierung beim Verbandswechsel; Eingabebeispiel in der IMC-/einfachen Maske jetzt Hydromorphon.
+- **Retard und Akut getrennt:** eine Dosisänderung über den Medikamentennamen ersetzt nur noch die passende Form (retard bzw. akut/b. B.), vorher hat „Hydromorphon akut …“ das laufende „Hydromorphon retard …“ überschrieben.
+- Als Analgetika erkannt werden zusätzlich Jurnista, Tapentadol/Palexia, Oramorph, Targin und Novaminsulfon.
 
 ## Neu in 3.28.3
 

@@ -2,7 +2,13 @@
 
 Adresse: https://ftigiser-collab.github.io/BurnICU/tablet/
 
-Alltagstaugliche Version der BurnICU-App (vorher „Tablet-Test“). Gleicher Stand wie BurnICU 3.28.3, nutzt **dieselben Daten** (gleicher Browserspeicher auf derselben Adresse) — was hier eingetragen wird, steht auch in der Original-App und umgekehrt. Eigener Offline-Speicher und eigenes Update.
+Alltagstaugliche Version der BurnICU-App (vorher „Tablet-Test“). Gleicher Stand wie BurnICU 3.28.4, nutzt **dieselben Daten** (gleicher Browserspeicher auf derselben Adresse) — was hier eingetragen wird, steht auch in der Original-App und umgekehrt. Eigener Offline-Speicher und eigenes Update.
+
+## Neu in 3.28.4
+
+- **Hydromorphon als Standard-Analgetikum:** in Shorti unter Analgesie Schnellwahl „Hydromorphon retard 2 / 4 / 8 mg 1-0-1“ und „akut 1,3 mg b. B.“ (verschwindet, sobald angesetzt); Hydromorphon zusätzlich in den Schmerz-Chips (Neuro), den Medikamenten-Chips und der Analgosedierung beim Verbandswechsel; Eingabebeispiel in der IMC-/einfachen Maske jetzt Hydromorphon.
+- **Retard und Akut getrennt:** eine Dosisänderung über den Medikamentennamen ersetzt nur noch die passende Form (retard bzw. akut/b. B.), vorher hat „Hydromorphon akut …“ das laufende „Hydromorphon retard …“ überschrieben.
+- Als Analgetika erkannt werden zusätzlich Jurnista, Tapentadol/Palexia, Oramorph, Targin und Novaminsulfon.
 
 ## Neu in 3.28.3
 
@@ -20,7 +26,7 @@ Alltagstaugliche Version der BurnICU-App (vorher „Tablet-Test“). Gleicher St
 
 - **Shorti** (Kurzmaske für kurze Einsätze) und zwei neue Druckformate „Shorti · Schicht“ / „Shorti · Übergabe“ sowie der Infektionsteil auf Stand Infektio v4.6 — Details in der README der Original-App. In der Alltagsversion schalten „→ einfache Maske“ und „→ Intensivpatient“ zurück; in den Stammdaten: Maske einfach / Intensiv / Shorti.
 
-## Unterschiede zur Original-App (3.28.3)
+## Unterschiede zur Original-App (3.28.4)
 
 - **Einfache Maske für alle Patienten**, „→ Intensivpatient“ im Kopf schaltet nur diesen Patienten auf die ausführliche Intensiv-Maske mit allen Reitern; „→ einfache Maske“ zurück. Auch bei Aufnahme und in den Stammdaten wählbar (Maske: einfach / Intensiv). Intensivpatienten tragen „ITS“ im Zimmerplan und in der Bettenleiste. Hinweis „Intensivpflichtig?“ bei ≥ 20 % VKOF, invasiver Beatmung, Katecholaminen, CiCa oder aktivem PiCCO.
 - **Einfache Maske**: In dieser Schicht | Weiteres Procedere | Besonderheiten, Status heute (Atmung Raumluft/O2 l/min/HFNC/NIV, Katecholamine, Vitalparameter, Schmerz, Mobilisation, Kost, Ausscheidung, Drainagen, Wunde), To-Do, Übergabe, Medikation, Labor, Infektio (mit vollständiger Infektionskarte zum Aufklappen), Rücksprachen, gesamte Geschichte, Verlegung, Lappenkontrolle.
