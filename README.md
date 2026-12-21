@@ -1,6 +1,6 @@
 # BurnICU — V1 Schicht- und Übergabeliste
 
-Version 3.28.2 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
+Version 3.28.3 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
 Adresse: https://ftigiser-collab.github.io/BurnICU/
 
 Daten bleiben ausschließlich lokal auf dem Gerät (Browserspeicher). Arbeitsdokument, keine Patientenakte — Aliasnamen verwenden.
@@ -14,6 +14,12 @@ Die Dateien sind kein Installationspaket — installiert wird die App erst von d
    `index.html`, `sw.js`, `version.json`, `manifest.webmanifest`, `v1-alt.html`, `README.md`
    Gleichnamige Dateien werden ersetzt. Der Ordner `icons/` bleibt unverändert, er ist schon im Repo.
 3. „Commit changes“. Nach 1–2 Minuten ist die neue Version unter der Adresse oben online (Settings → Pages: Branch `main`, `/ (root)`).
+
+## Neu in 3.28.3
+
+- **Shorti: Sedierung/Analgesie und Basislaufrate** — in der Karte „Kreislauf, Sedierung & Beatmung“: RASS und CAM-ICU (Auswahl), laufende Sedativa und Analgetika mit Dosis (neu eingeben bzw. gleichen Namen mit neuer Dosis, × beendet), Basislaufrate in ml/h mit SOP-Vorschlag. Beides steht auch auf beiden Shorti-Drucken und auf der Shorti-Karte im Zimmerplan.
+- **Shorti: „Aus der ITS-Ansicht (48 h)“** — was in der ausführlichen Ansicht in den letzten 48 h neu eingetragen oder bestätigt („unverändert“) wurde, erscheint je Organsystem in der Shorti-Maske und auf beiden Drucken, dazu neu angesetzte/abgesetzte Medikamente und neue/entfernte Devices. Katecholamine, Sedierung, Beatmung, Weaning und Lappenkontrollen stehen weiter in ihren eigenen Feldern.
+- **Druck:** „Aktuelles Problem“ überlappt nicht mehr mit dem Text (Beschriftungen brechen um). Ein langer Patientenblock darf auf die nächste Seite umbrechen statt eine leere erste Seite zu erzeugen; das Schicht-Arbeitsblatt hat etwas kompaktere To-Do-Spalten. Der Update-Hinweis wird nicht mehr mitgedruckt.
 
 ## Neu in 3.28.2
 
