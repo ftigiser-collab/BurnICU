@@ -1,6 +1,6 @@
 # BurnICU — V1 Schicht- und Übergabeliste
 
-Version 3.28.0 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
+Version 3.28.1 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
 Adresse: https://ftigiser-collab.github.io/BurnICU/
 
 Daten bleiben ausschließlich lokal auf dem Gerät (Browserspeicher). Arbeitsdokument, keine Patientenakte — Aliasnamen verwenden.
@@ -14,6 +14,11 @@ Die Dateien sind kein Installationspaket — installiert wird die App erst von d
    `index.html`, `sw.js`, `version.json`, `manifest.webmanifest`, `v1-alt.html`, `README.md`
    Gleichnamige Dateien werden ersetzt. Der Ordner `icons/` bleibt unverändert, er ist schon im Repo.
 3. „Commit changes“. Nach 1–2 Minuten ist die neue Version unter der Adresse oben online (Settings → Pages: Branch `main`, `/ (root)`).
+
+## Neu in 3.28.1
+
+- **Mehrere Nachweise je Erreger:** Derselbe Erreger lässt sich an mehreren Tagen, aus verschiedenen Materialien und Lokalisationen eintragen. Antippen eines schon erfassten Erregers legt einen weiteren Nachweis an (statt ihn zu löschen); im Dialog stehen die bisherigen Nachweise, „Übernehmen + weiterer Nachweis“ speichert und öffnet direkt den nächsten. In der Liste steht der Erreger einmal mit allen Nachweisen darunter (je mit „Wann behandeln?“ und eigenem × zum Entfernen) und „+ weiterer Nachweis“. Erreger-Bundle, Übersicht, Verlauf und Druck fassen die Nachweise je Erreger zusammen.
+- **Lappenkontrollen beenden:** in der Lappenkontrolle der Knopf „Lappenkontrollen beenden“ — die 2-stündlichen Kontrollen und das To-Do entfallen, das Ende steht mit Uhrzeit unter Wunde; 24 h lang „wieder aufnehmen“ möglich, eine neue Lappen-OP startet die Kontrollen neu. Die Lappenkontrolle ist jetzt auch in Shorti und auf beiden Shorti-Drucken.
 
 ## Neu in 3.28.0
 
