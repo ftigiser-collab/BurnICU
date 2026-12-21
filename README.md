@@ -1,6 +1,6 @@
 # BurnICU — V1 Schicht- und Übergabeliste
 
-Version 3.28.4 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
+Version 3.28.5 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
 Adresse: https://ftigiser-collab.github.io/BurnICU/
 
 Daten bleiben ausschließlich lokal auf dem Gerät (Browserspeicher). Arbeitsdokument, keine Patientenakte — Aliasnamen verwenden.
@@ -14,6 +14,11 @@ Die Dateien sind kein Installationspaket — installiert wird die App erst von d
    `index.html`, `sw.js`, `version.json`, `manifest.webmanifest`, `v1-alt.html`, `README.md`
    Gleichnamige Dateien werden ersetzt. Der Ordner `icons/` bleibt unverändert, er ist schon im Repo.
 3. „Commit changes“. Nach 1–2 Minuten ist die neue Version unter der Adresse oben online (Settings → Pages: Branch `main`, `/ (root)`).
+
+## Neu in 3.28.5
+
+- **Shorti: Bilanzziel und Bilanz** in der Karte „Kreislauf, Bilanz, Sedierung & Beatmung“ — Ziel per negativ / ausgeglichen / positiv oder als Menge (ml/24 h), Vorschlag aus der ITS-Logik mit einem Klick übernehmbar (Begründung hinter (i)); 24-h-Bilanz eintragen mit Vorwert und Hinweis „Ziel verfehlt“. Gleiche Daten wie „Volumen & Bilanz“ in der ITS-Ansicht.
+- Bilanz steht auch auf beiden Shorti-Drucken (Schicht-Blatt mit Schreibfeldern, wenn noch nichts eingetragen ist, plus Feld „neu“) und auf der Shorti-Karte im Zimmerplan.
 
 ## Neu in 3.28.4
 
