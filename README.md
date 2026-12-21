@@ -1,6 +1,6 @@
 # BurnICU — V1 Schicht- und Übergabeliste
 
-Version 3.28.1 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
+Version 3.28.2 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
 Adresse: https://ftigiser-collab.github.io/BurnICU/
 
 Daten bleiben ausschließlich lokal auf dem Gerät (Browserspeicher). Arbeitsdokument, keine Patientenakte — Aliasnamen verwenden.
@@ -14,6 +14,14 @@ Die Dateien sind kein Installationspaket — installiert wird die App erst von d
    `index.html`, `sw.js`, `version.json`, `manifest.webmanifest`, `v1-alt.html`, `README.md`
    Gleichnamige Dateien werden ersetzt. Der Ordner `icons/` bleibt unverändert, er ist schon im Repo.
 3. „Commit changes“. Nach 1–2 Minuten ist die neue Version unter der Adresse oben online (Settings → Pages: Branch `main`, `/ (root)`).
+
+## Neu in 3.28.2
+
+- **Shorti-Labor in Gruppen**, dezent farbig hinterlegt (App und Druck): Blutbild & Gerinnung (Hb, Thrombozyten, Anti-Xa) · Entzündung (Leukozyten, CRP, PCT) · Niere & Elektrolyte (Krea, Harnstoff, K+, Na+) · Stoffwechsel (Laktat) · beim Stromunfall zusätzlich Muskel (CK, Myoglobin). Fibrinogen und Glukose sind keine Startwerte mehr; weitere Werte über „weiterer Laborwert“ (lassen sich mit × wieder aus Shorti nehmen).
+- **PCT und Anti-Xa** bleiben 4 Tage stehen — älter als 24 h nur noch der letzte Wert mit Datum als Referenz, kommt ein neuer Wert dazu, steht er mit Trendpfeil daneben.
+- **Shorti-Drucke:** Wunde/OP nennt nur die erfolgten OPs und Interventionen (mit POD), geplante Eingriffe stehen nur unter Procedere. Feld heißt „Aktuelles Problem“.
+  - Schicht-Arbeitsblatt: To-Do-Spalten bis unten mit Schreiblinien gefüllt, zwei Zeilen je Aufgabe; Notizen/Sonstiges mit fünf Linien.
+  - Übergabe: ein Kasten „To-Do“ (übernimmt die zu übergebenden Aufgaben, zwei Zeilen je Aufgabe, Rest mit Linien), daneben „Notizen“ mit Linien; „weitere offen“ entfällt.
 
 ## Neu in 3.28.1
 
