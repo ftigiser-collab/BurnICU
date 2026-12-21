@@ -1,6 +1,6 @@
 # BurnICU — V1 Schicht- und Übergabeliste
 
-Version 3.27.1 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
+Version 3.28.0 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
 Adresse: https://ftigiser-collab.github.io/BurnICU/
 
 Daten bleiben ausschließlich lokal auf dem Gerät (Browserspeicher). Arbeitsdokument, keine Patientenakte — Aliasnamen verwenden.
@@ -14,6 +14,29 @@ Die Dateien sind kein Installationspaket — installiert wird die App erst von d
    `index.html`, `sw.js`, `version.json`, `manifest.webmanifest`, `v1-alt.html`, `README.md`
    Gleichnamige Dateien werden ersetzt. Der Ordner `icons/` bleibt unverändert, er ist schon im Repo.
 3. „Commit changes“. Nach 1–2 Minuten ist die neue Version unter der Adresse oben online (Settings → Pages: Branch `main`, `/ (root)`).
+
+## Neu in 3.28.0
+
+- **Shorti — Kurzmaske für kurze ITS-Einsätze** (ein bis zwei Tage am Stück): neuer Knopf „→ Shorti“ im Patientenkopf (wie ITS/IMC, gilt nur für diesen Patienten) und in den Stammdaten unter Ansicht/Maske. Alle übrigen Daten bleiben erhalten; „→ ITS“ bzw. „→ IMC“ (Alltag: „→ Intensivpatient“ / „→ einfache Maske“) schaltet zurück.
+  - **Aktueller Stand:** Hauptproblem, Ziel, Wunden/OP-Stand (frei), dazu automatisch letzte OP mit POD und nächster geplanter Eingriff.
+  - **Verlauf:** freie Zusammenfassung, Knopf „Vorschlag aus den Daten“ (Aufnahme, Verlauf/OP, Beatmung, Erreger, Antiinfektiva), darunter die automatische Verlaufskette und der Schnell-Eintrag.
+  - **Nächste Interventionen:** eigene Punkte plus automatisch geplante Eingriffe, Verlegung und AB-Ende; Eingriffe planen bzw. als erfolgt markieren wie gewohnt.
+  - **Rücksprachen und ⚑ Übergabe-Punkte** (erfolgte und offene Konsile).
+  - **Kreislauf & Beatmung:** Katecholamine (µg/kg/min, ml/h in Klammern), Beatmungsmodus mit PEEP und Druckunterstützung (ASB), P/F, bei invasiver Beatmung, Trachealkanüle oder begonnenem Weaning die **Weaning-Stufe nach SOP (1–11)** und ein **Weaning-Plan**.
+  - **Infektio:** aktueller Status (Antiinfektiva mit Tag und geplantem Ende, Erreger mit Material, **Lokalisation** und Datum), Schnell-Eingabe, Prüfhinweise, Infektio-Verlauf; die vollständige Infektio-Karte lässt sich aufklappen.
+  - **Labor nur aus den letzten 24 h** — ältere Werte erscheinen nicht mehr als Referenz, Trendpfeil nur innerhalb dieser 24 h; weitere Werte frei ergänzbar.
+  - **To-Dos in drei Räumen:** von der Vorschicht übernommen (vor Schichtbeginn angelegt) · in dieser Schicht angefallen · zu übergeben (⚑ verschiebt, ↩ holt zurück). Bei der nächsten Schicht landen die übergebenen automatisch bei „übernommen“.
+  - Zimmerplan/„Meine Schicht“: eigener Abschnitt „Shorti“ mit Problem, Ziel, Katecholaminen, Beatmung, AB und To-Do-Stand.
+- **Zwei neue Druckformate** (Drucken → „Shorti · Schicht“ / „Shorti · Übergabe“, wahlweise alle eigenen Patienten oder nur Shorti-Patienten, optional eine Seite pro Patient):
+  - **Schicht-Arbeitsblatt:** Stand, Kreislauf/Beatmung, Infektio, Labor 24 h mit Leerfeldern zum Nachtragen, Procedere, To-Dos in drei Spalten mit leeren Kästchen, Notizlinie.
+  - **Übergabe:** Verlauf (Zusammenfassung + Verlaufskette), aktueller Stand, Procedere, Rücksprachen, Übergabe-Punkte, Infektio-Verlauf und aktueller Status, Labor 24 h, Katecholamine, Beatmung/Weaning, „To-Do zu übergeben“ hervorgehoben, weitere offene darunter. Abkürzungslegende auf beiden Blättern.
+  - Shorti-Patienten erscheinen auch im Druck „Schicht & Übergabe“ im Übergabe-Format.
+- **Infektionsteil auf Stand Infektio v4.6** (Daten komplett übernommen: Fachprüfung Durchgang 1, Kombinationspartner, Wann behandeln, Erreger-Bundle):
+  - **Wann behandeln?** Pathogenität je Erreger (obligat/fakultativ pathogen, opportunistisch, häufige Kontaminante) und Einordnung nach Material (behandeln / je nach Klinik / meist nicht) — im Nachweis-Dialog, je Erreger in der Liste und als Prüfhinweis, wenn eine Therapie läuft, der Nachweis aber meist Besiedlung oder Kontamination ist.
+  - **Erreger-Bundle:** bei mehreren Erregern sucht die App Einzelsubstanzen und Kombinationen (bis zu drei Substanzen), die alle erfassen — mit hinterlegten Kombinationsgründen, Freigabestatus, Warnstufen und „übernehmen“. Erreger lassen sich für die Berechnung abwählen; zweifelhafte Nachweise sind mit „?“ markiert.
+  - **Negativliste für laufende Therapie:** Warnung bei redundanten oder schädlichen Kombinationen (z. B. zwei Betalaktame, zwei MRSA-Substanzen, Vancomycin + Pip/Tazo), bei Substanzen, die nie allein laufen dürfen (Rifampicin, Fosfomycin, Aminoglykoside), und bei kritischer Begleitmedikation (z. B. Meropenem + Valproat, Linezolid + serotonerge Substanzen, Clarithromycin + CYP3A4-Substrate).
+  - Erregernachweise haben jetzt das Feld **Lokalisation** (erscheint in Listen, Verlauf und Druck).
+- Abkürzungen: AB Antibiotika/Antiinfektiva · ASB assistierte Spontanatmung · CPAP kontinuierlicher positiver Atemwegsdruck · IMC Intermediate Care · ITS Intensivstation · MRSA methicillinresistenter S. aureus · P/F Horovitz-Quotient · PEEP positiver endexspiratorischer Druck · POD postoperativer Tag · SOP Standardvorgehen · VKOF verbrannte Körperoberfläche
 
 ## Neu in 3.27.1
 
