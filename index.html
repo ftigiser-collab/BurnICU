@@ -2726,6 +2726,177 @@ tr[data-mk] > td{background:rgba(255,214,0,.48) !important;-webkit-print-color-a
 .sh-med{white-space:normal;max-width:100%;text-align:left}
 .sh-bpos{color:var(--amb)}
 .sh-bneg{color:var(--blu)}
+/* ===== 3.29.0: Patientenblatt (eine DIN-A4-Seite je Patient) ===== */
+.pbw{display:flex;flex-direction:column;gap:22px}
+.pbseite{max-width:210mm;width:100%;margin:0 auto}
+.pbbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pbbar .grow{flex:1}
+.pbseg{align-items:center}
+.pbseg span{padding:0 4px;font-size:14px;white-space:nowrap}
+.pbs.paper{--f:1;--g:1;border:0!important;width:100%;height:286mm;padding:10mm 12mm;display:flex;flex-direction:column;gap:1.6mm;font-size:calc(9pt*var(--f));line-height:1.22;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pbs.paper.lang{height:auto;min-height:286mm}
+.pbs.pbmess{position:absolute;left:-9999px;top:0;width:186mm;max-width:none;height:266mm;padding:0;visibility:hidden}
+.pbs>*{flex:none}
+.pbs .pbl{min-width:0;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto;font-size:calc(7.6pt*var(--f));font-weight:600;color:#3c4a5a;line-height:1.15}
+.pbkopf{display:flex;justify-content:space-between;align-items:baseline;font-size:8pt;color:#444}
+.pbkopf .shfill{min-width:22mm}
+.pbtap{cursor:pointer}
+@media (hover:hover){.pbtap:hover{outline:1.5px solid rgba(31,143,155,.55);outline-offset:-1px}}
+.pbtap:focus-visible{outline:2px solid var(--blu);outline-offset:-1px}
+/* Druckarten: umbrechen statt abschneiden (Tablet hochkant, Handy) */
+.druck-controls>.seg:first-child{display:flex;flex-wrap:wrap}
+.druck-controls>.seg:first-child button{white-space:nowrap;padding:0 14px}
+/* oben */
+.pboben{display:grid;grid-template-columns:47fr 53fr;gap:2mm;min-height:calc(92mm*var(--g))}
+.pbsp{display:flex;flex-direction:column;gap:1.4mm;min-width:0}
+.pbf{border:.7pt solid #9aa8b8;border-radius:1.2mm;padding:1mm 1.6mm;min-width:0;overflow-wrap:anywhere}
+.pbname{display:flex;gap:1.6mm;align-items:stretch}
+.pbbett{flex:none;width:9mm;height:9mm;border:1.4pt solid #1d4268;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12pt;color:#1d4268}
+.f-name{flex:1;display:flex;gap:2mm;padding:0;background:#e9eff5;border-color:#1d4268}
+.f-name .n,.f-name .a{padding:1mm 1.6mm;display:flex;align-items:center;min-width:0}
+.f-name .n{flex:1}
+.f-name .a{min-width:17mm;border-left:.5pt dashed #8a9bb0}
+.f-name b{font-size:calc(12pt*var(--f))}
+.f-dx{background:#eff3f8;border-color:#6f87a3;min-height:13mm}
+.pbdx{font-weight:700;font-size:calc(9.6pt*var(--f))}
+.pbf.hoch{flex:1 0 auto;min-height:calc(29mm*var(--g))}
+.f-problem{background:#fdf4ec;border-color:#d99a63}
+.f-ve{background:#f5f5f7;border-color:#a3a9b5}
+.pbve{margin-top:.6mm}
+.pbve span:not(:last-child)::after{content:" · ";color:#777;font-weight:400}
+.pbve .pbvak{font-weight:700}
+.pbt{white-space:pre-wrap;margin-top:.5mm}
+.f-problem .pbt,.f-ziel .pbt{font-weight:700}
+/* Zeitachse */
+.pbzeit{display:flex;flex-direction:column;border:.7pt solid #7f95b3;border-radius:1.2mm;overflow:hidden;min-width:0}
+.pbz1{flex:1.35 0 auto;display:grid;grid-template-columns:6.5mm 1fr 1fr;background:#eff4fb;min-height:calc(50mm*var(--g))}
+.pbz2{flex:1 0 auto;display:grid;grid-template-columns:6.5mm 1fr;background:#eef8f2;border-top:1.1pt solid #5d7697;min-height:calc(34mm*var(--g))}
+.pbz2c{display:flex;flex-direction:column;min-width:0}
+.pbzeit .pbf{border:0;border-radius:0;padding:1.2mm 1.6mm}
+.pbz1 .f-interv{border-left:.8pt dashed #7f95b3;background:#f3f2fc}
+.pbz2c .pbf{flex:1 0 auto;min-height:calc(15mm*var(--g))}
+.pbz2c .f-next{border-top:.8pt dashed #7fae93;background:#f7fcf3}
+.pbpf{display:flex;flex-direction:column;align-items:center;padding:1.4mm 0}
+.pbz1 .pbpf{padding-bottom:0}
+.pbpf .ln{flex:1;width:1.8pt;background:#1d4268;display:block}
+.pbpf svg{width:3.4mm;height:3mm;flex:none;fill:#1d4268;display:block}
+.pbpf.zz .ln{width:3.4mm;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath d='M5 0L9 3L1 9L5 12' fill='none' stroke='%232b8a5a' stroke-width='2.2'/%3E%3C/svg%3E") repeat-y center top/3.4mm 4mm}
+.pbpf.zz svg{fill:#2b8a5a}
+/* Organkästen */
+.pbrow{display:flex;gap:2mm}
+.pbk{--c:#6b7c90;--b:#f5f7f9;--d:#dfe5ec;--e:#c5ced8;position:relative;flex:1 1 0;min-width:0;display:flex;border:.7pt solid var(--c);border-radius:1.2mm;background:var(--b)}
+.k-neuro{--c:#9a8fd6;--d:#e6e3f7;--e:#d3cdef;--b:#f5f3fd}
+.k-pulmo{--c:#6fa3d0;--d:#dcebf6;--e:#bcd6ea;--b:#eff6fc}
+.k-kreis{--c:#d98397;--d:#f8e0e5;--e:#eec4cd;--b:#fdf2f4}
+.k-niere{--c:#c9ab45;--d:#f5edcc;--e:#e6d9a6;--b:#fcf9ea}
+.k-ger{--c:#d8955a;--d:#f8e6d5;--e:#eccdb0;--b:#fdf4eb}
+.k-infekt{--c:#6fb389;--d:#dcf0e3;--e:#bbdec8;--b:#eff8f2}
+.k-abd{--c:#ad9670;--d:#ece6da;--e:#d9cdb7;--b:#f8f5ef}
+.k-wunde{--c:#c283ae;--d:#f2e1ec;--e:#e2c4d8;--b:#faf2f8}
+.pbk-i{flex:none;width:6.5mm;display:flex;justify-content:center;padding-top:1.3mm;border-right:.7pt solid var(--c);background:var(--d)}
+.pbk-i .ico{width:4.2mm;height:4.2mm;color:#33404e}
+.pbk-c{flex:1;min-width:0;display:flex;flex-wrap:wrap;overflow:hidden;border-radius:0 1.2mm 1.2mm 0}
+.pbk-z{display:flex;min-width:0;margin:0 0 -.5pt -.5pt;border-left:.5pt solid var(--e);border-bottom:.5pt solid var(--e)}
+.pbz{position:relative;flex:1;min-width:0;min-height:calc(15.5mm*var(--g));padding:.9mm 1.3mm 1mm;overflow-wrap:anywhere}
+.pbz.au{min-height:calc(13mm*var(--g))}
+.pbz-h{display:flex;justify-content:space-between;gap:1mm;align-items:flex-start}
+.pbtr{flex:none;display:inline-flex;gap:1.1mm;font-size:8.5pt;line-height:1;color:#8b96a3}
+.pbtr.sel{color:#111;font-weight:800;font-size:13pt;margin-bottom:-1.6mm}
+.pbv{font-weight:700;font-size:calc(12pt*var(--f));line-height:1.15;margin-top:.8mm;padding-bottom:2mm}
+.pbv.s{font-size:calc(9.4pt*var(--f))}
+.pbu{position:absolute;right:1mm;bottom:.5mm;font-size:6.2pt;color:#7a8592}
+.pbau{font-size:calc(9pt*var(--f))}
+.pbxa{display:flex;flex-wrap:wrap;gap:0 1.6mm;margin-top:3.2mm;white-space:nowrap}
+.pbxa span{flex:1;display:flex;gap:1mm;align-items:baseline;border-bottom:.5pt solid #9a8470;min-height:5.5mm}
+.pbxa i{font-style:normal;font-size:6.6pt;color:#6d7782}
+.pbxa b{font-size:calc(10pt*var(--f))}
+.pbplus{position:absolute;right:-10.4mm;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;border:1px solid var(--c);background:var(--b);color:#33404e;font-size:20px;line-height:1;display:grid;place-items:center;text-align:center}
+.pbplus.li{right:auto;left:-10.4mm}
+/* To-dos und Übergabe */
+.pbs>.pbunten{flex:1 0 auto;min-height:40mm;display:grid;grid-template-columns:1.5fr 1fr;border:.8pt solid #6b7c90;border-radius:1.2mm;overflow:hidden}
+.pbli{display:flex;flex-direction:column;min-width:0;min-height:0;padding:1mm 1.8mm 1.2mm}
+.l-todo{background:#f8f9fb}
+.l-ueb{background:#ebf6f7;border-left:.9pt dashed #1f8f9b}
+.pbr{border-bottom:.5pt solid #a9b4c0;min-height:calc(6.6mm*var(--g));padding-top:calc(1.5mm*var(--g));overflow-wrap:anywhere}
+.pbli-e{flex:none}
+.pbli-r{flex:1 1 0;min-height:calc(13.2mm*var(--g));display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;overflow:hidden}
+.pbli-r .pbr{flex:1 0 calc(6.6mm*var(--g));width:100%;color:#6d7782}
+.pbleg{font-size:6pt;line-height:1.2;color:#5d6773}
+.pbs.lang .pbli-r .pbr:nth-child(n+5){display:none}
+/* Kontextmenü */
+.pbm-bg{position:fixed;inset:0;z-index:300;background:rgba(10,20,30,.12)}
+.pbm{position:fixed;width:min(400px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;background:var(--surf);color:var(--txt);border:1px solid var(--line2);border-radius:14px;box-shadow:0 14px 44px rgba(10,20,30,.28);padding:12px;display:flex;flex-direction:column;gap:10px}
+.pbm.unten{left:0;right:0;bottom:0;width:100%;max-height:82vh;border-radius:16px 16px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.pbm-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pbm-c{display:flex;flex-wrap:wrap;gap:6px}
+.pbm-c .chip{min-height:40px}
+.pbm-i{display:flex;gap:8px}
+.pbm-i input{flex:1;min-width:0}
+.pbm-p{display:flex;gap:8px}
+.pbm-p .btn{flex:1;justify-content:center;font-size:18px}
+.pbm-p .btn.ghost{font-size:14px}
+.pbm-r{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
+.pbm-t{display:flex;flex-direction:column;gap:2px}
+.pbm-t label,.pbm-a{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:14px}
+.pbm-t label.off span{text-decoration:line-through;color:var(--mut)}
+.pbm-t input,.pbm-a input{width:20px;height:20px;min-height:0;flex:none;margin:0}
+.pbm-l>div{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}
+/* schmale Bildschirme: Felder untereinander, der Druck bleibt eine A4-Seite */
+@media screen and (max-width:760px){
+  .pbw .pbs.paper{height:auto;min-height:0;padding:12px}
+  .pbw .pboben{grid-template-columns:1fr}
+  .pbw .pbrow{flex-direction:column}
+  .pbw .pbplus,.pbw .pbplus.li{position:static;margin:0;align-self:center;flex:none;left:auto;right:auto}
+  .pbw .pbli-r{flex-wrap:nowrap}
+  .pbw .pbli-r .pbr:nth-child(n+5){display:none}
+}
+@media print{
+  main:has(.pbw){padding:0!important}
+  .pbw{display:block}
+  .pbseite{max-width:none;break-after:page;page-break-after:always}
+  .pbseite:last-of-type{break-after:auto;page-break-after:auto}
+  .pbs.paper{height:266mm;padding:0;max-width:none;box-shadow:none!important;border-radius:0}
+  .pbs.paper.lang{min-height:266mm}
+  .pbtap{outline:0!important}
+}
+/* Eingabemaske „Blatt“ */
+.shbadge.bl{background:#4a6fa5}
+.btn.blbtn{border:1px solid #4a6fa5;color:#2f4d7a;background:rgba(74,111,165,.09)}
+.blk{border-left:4px solid var(--c,#6b7c90)}
+.blk .tvcard-h h2{display:inline-flex;align-items:center;gap:6px}
+.blk .tvcard-h h2 .ico,.bll .tvcard-h h2 .ico{width:17px;height:17px}
+.blk.f-problem{--c:#d99a63;background:#fef9f4}
+.blk.f-ziel{--c:#6fae8a;background:#f6fbf8}
+.blk.f-verlauf{--c:#7f95b3;background:#f7fafd}
+.blk.f-ve{--c:#a3a9b5}
+.blk[class*=" k-"]{background:var(--b)}
+.blf+.blf{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line2)}
+.bl-l{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:4px}
+.bl-l small{font-weight:400;color:var(--mut)}
+.blf .pbm-c,.bll>.pbm-c{margin-top:8px}
+.bl-g{display:flex;flex-wrap:wrap;gap:8px}
+.bl-t{min-width:0;border:1px solid var(--e,var(--line));border-radius:12px;background:var(--surf);padding:6px 8px 8px;display:flex;flex-direction:column;gap:6px}
+.bl-t.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.bl-h{display:flex;justify-content:space-between;align-items:flex-start;gap:4px}
+.bl-h .bl-l{margin:0;min-width:0;overflow-wrap:break-word}
+.bl-t input{min-height:40px;padding:6px 10px;font-weight:700}
+.bl-t input::placeholder{font-weight:400}
+.bl-p{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.bl-p button{min-height:34px;text-align:center;font-size:16px;color:var(--mut)}
+.bl-p button+button{border-left:1px solid var(--line)}
+.bl-p button.on{background:#33475e;color:#fff;font-weight:800}
+.bl-c{margin-top:10px}
+.bl-c .pbm-c{margin-top:4px}
+.bll.l-todo,.bll.l-ueb{border-left:4px solid #6b7c90}
+.bll.l-ueb{border-left-color:#1f8f9b}
+.bll .qin{margin-top:8px;width:100%}
+.pbrest{margin:8px 0}
+.pbrest summary{cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:600;min-height:32px}
+.pbrest summary .ico{width:16px;height:16px}
+.imchead{flex-wrap:wrap}
+.bl-h .sl2-x{min-width:28px;min-height:28px;margin:-3px -4px 0 0;flex:none;display:grid;place-items:center}
+/* eine Spalte: To-dos und Übergabe ans Ende */
+@media (max-width:900px){.blview .imc-col{display:contents}.blview .bll{order:9}}
 </style>
 </head>
 <body>
@@ -2782,7 +2953,7 @@ react-dom/cjs/react-dom.production.min.js:
   const LOGO_DARK = "data:image/png;base64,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";
   const KEY = "burnicu_v3";
   const THEME_KEY = "burnicu_theme";
-  const APP_VERSION = "3.28.5";
+  const APP_VERSION = "3.29.0";
   const ALLTAG = false;
   const INFEKTIO_KEY = "burnicu_infektio_url";
   const INFEKTIO_DEFAULT = "https://ftigiser-collab.github.io/InfektioBuddy/";
@@ -4957,7 +5128,7 @@ react-dom/cjs/react-dom.production.min.js:
   function ListeFull({ pats, shiftStart, onOpen, onToggleTodo, onUpd }) {
     const mine = pats.filter((p) => p.mine);
     const others = pats.filter((p) => !p.mine);
-    return React.createElement("div", null, React.createElement("div", { className: "viewhead" }, React.createElement("h1", null, "Meine Schicht"), React.createElement("span", { className: "sub" }, mine.length, " / ", MAX_MINE, " Patienten"), React.createElement(BestandBtn, null)), mine.length === 0 && React.createElement("div", { className: "empty" }, "Noch keine eigenen Patienten ", "—", " im Zimmerplan einen Patienten anlegen oder im Patienten ", "„", "Mein Patient", "“", " w", "ä", "hlen."), React.createElement("div", { className: "cards" }, mine.filter((p) => !isMinor(p) && !isShorti(p)).map((p) => {
+    return React.createElement("div", null, React.createElement("div", { className: "viewhead" }, React.createElement("h1", null, "Meine Schicht"), React.createElement("span", { className: "sub" }, mine.length, " / ", MAX_MINE, " Patienten"), React.createElement(BestandBtn, null)), mine.length === 0 && React.createElement("div", { className: "empty" }, "Noch keine eigenen Patienten ", "—", " im Zimmerplan einen Patienten anlegen oder im Patienten ", "„", "Mein Patient", "“", " w", "ä", "hlen."), React.createElement("div", { className: "cards" }, mine.filter((p) => !isMinor(p) && !isShorti(p) && !isBlatt(p)).map((p) => {
       const hc = hotCount(p);
       const d = diuCalc(p, shiftStart);
       const ml = medsLine(p);
@@ -4976,7 +5147,7 @@ react-dom/cjs/react-dom.production.min.js:
         const w = volWarn(p);
         return React.createElement("div", { className: "row volrow" }, React.createElement("span", { className: "lb" }, "Volumen"), React.createElement("div", { className: "chips" }, vv.status && React.createElement("span", { className: "chip static vs st-" + vv.status }, "iv ", VOL_LABEL[vv.status]), vv.pulm && React.createElement("span", { className: "chip static vs pu-" + vv.pulm }, "pulm. ", VOL_PULM_LABEL[vv.pulm]), vv.b24.length > 0 && React.createElement("span", { className: "chip static vs" }, "24 h ", React.createElement("b", null, fmtMl(lastMl(vv.b24)) || vv.b24[vv.b24.length - 1].v)), volZielText(vv) && React.createElement("span", { className: "chip static vs ziel" }, "Ziel ", React.createElement("b", null, volZielText(vv))), w && React.createElement("span", { className: "volmiss inl" }, w.replace("Bilanzziel verfehlt: ", "verfehlt: "))));
       })(), offen.length > 0 && React.createElement("div", { className: "row" }, React.createElement("span", { className: "lb" }, "To-Do"), React.createElement("div", { style: { flex: 1 } }, offen.slice(0, 5).map((t) => React.createElement("div", { key: t.id, className: "task todo", style: { padding: "1px 0" } }, React.createElement("button", { type: "button", className: "check" + (t.done ? " on" : ""), onClick: () => onToggleTodo(p.id, t.id), "aria-label": "Erledigt" }), React.createElement("span", { className: "prio p" + t.prio }, PRIO[t.prio]), React.createElement("button", { type: "button", className: "tt", onClick: () => onOpen(p.id) }, t.text))), offen.length > 5 && React.createElement("div", { className: "tag" }, "+", offen.length - 5, " weitere"))), React.createElement("div", { className: "row" }, React.createElement("span", { className: "lb" }, "Vertretung"), React.createElement("span", { className: "tag" }, React.createElement(VertrLine, { p }))), infektHasData(p) && React.createElement("div", { className: "row" }, React.createElement("span", { className: "lb" }, "Infekt"), React.createElement("span", { className: "infline" }, infektLine(p))), impLabs(p).length > 0 && React.createElement("div", { className: "row" }, React.createElement("span", { className: "lb" }, "Labor ", "★"), React.createElement("div", { className: "chips" }, impLabs(p).map((l) => React.createElement("span", { key: l.name, className: "chip static lab t" + trCls(l.trend) + (labSigOf(p, l.name) ? " sig sig-" + labSigOf(p, l.name).lvl : "") }, l.name, " ", React.createElement("b", null, l.last.v), l.trend && React.createElement("span", { className: "tr" }, l.trend))))), React.createElement("div", { className: "row" }, React.createElement("span", { className: "lb" }, "Systeme"), React.createElement(SysDots, { p })));
-    })), React.createElement(ShortiCards, { pats: mine.filter(isShorti), onOpen, onUpd, ss: shiftStart }), React.createElement(ImcCards, { pats: mine.filter(isMinor), onOpen, onUpd }), others.length > 0 && React.createElement("div", { className: "others" }, React.createElement("h2", null, "Weitere Patienten der Station (", others.length, ")"), others.map((p) => {
+    })), React.createElement(ShortiCards, { pats: mine.filter(isShorti), onOpen, onUpd, ss: shiftStart }), React.createElement(BlattCards, { pats: mine.filter(isBlatt), alle: pats, onOpen, ss: shiftStart }), React.createElement(ImcCards, { pats: mine.filter(isMinor), onOpen, onUpd }), others.length > 0 && React.createElement("div", { className: "others" }, React.createElement("h2", null, "Weitere Patienten der Station (", others.length, ")"), others.map((p) => {
       const lv = (last(verlaufAll(p)) || {}).text;
       return React.createElement("button", { type: "button", key: p.id, className: "orow", onClick: () => onOpen(p.id) }, React.createElement("span", { className: "bedtag" }, bedLabel(p)), React.createElement("b", { className: "ell" }, p.name || "ohne Namen"), React.createElement("span", { className: "ell hidesm" }, p.diagnose || lv || "—"), React.createElement("span", { className: "ell hidesm" }, hotEntries(p).map((x) => "! " + x.e.text).join(" · ") || lv || ""));
     })));
@@ -5141,7 +5312,7 @@ react-dom/cjs/react-dom.production.min.js:
         const show = ents.length > 0 || fks.length > 0 || labs.length > 0 || kat.length > 0 || !!vent || !!iapL || !!vwL || sysFlag(p, s.k) !== "ok" || s.k === "kreislauf" && pl || s.k === "infekt" && infektHasData(p);
         return { s, ents, labs, fks, kat, vent, iapL, vwL, show };
       }).filter((x) => x.show);
-      return React.createElement("div", { className: "pp" }, React.createElement("div", { className: "pp-h" }, React.createElement("span", { className: "zi" }, bedLabel(p)), React.createElement("span", { className: "nm" }, p.name || "ohne Namen"), React.createElement("span", { className: "tg" }, itsTag(p) ? `Tag ${itsTag(p)} · Aufn. ${fmtYMD(p.aufnahme)}` : "", p.info ? ` · ${p.info}` : "", p.gewicht ? ` · ${p.gewicht} kg` : ""), hasVAK(p) && React.createElement("span", { className: "pvak" }, "VAK"), React.createElement(DruckDiag, { p, c }), veKurz(p).length > 0 && React.createElement("span", { className: "ve" }, "VE: ", veKurz(p).join(", "))), ALLTAG ? React.createElement(React.Fragment, null, React.createElement(KursDruck, { p }), React.createElement(SchichtProcDruck, { p, ss })) : React.createElement("div", { className: "pr pverl" }, React.createElement("span", { className: "l" }, React.createElement(Ico, { k: "verlauf" }), "Verlauf"), React.createElement("span", { className: "v" }, React.createElement(VerlaufPrint, { p: druckP(p) }))), uebBox && React.createElement("div", { className: "pubox" }, React.createElement("div", { className: "pubox-h" }, "⚑", " ", "Ü", "bergabe"), uebPunkte.map((x) => React.createElement("div", { key: x.id, className: "pubox-note" + (x.hot ? " hot" : "") }, x.hot ? "‼ " : "· ", kw(x.text))), flagged.map((it, i) => React.createElement("div", { key: i, className: "pubox-item" }, React.createElement("span", { className: "pubox-k" }, it.kind), kw(it.text)))), d.aus ? React.createElement(DiuAusDruck, { p, d }) : d.last != null && React.createElement("div", { className: "pr pdiu st-" + d.status }, React.createElement("span", { className: "l" }, React.createElement(Ico, { k: "diurese" }), "Diurese"), React.createElement("span", { className: "v" }, React.createElement("b", null, diuShort(d)), rateNow(p) ? React.createElement("span", { className: "prate" }, " · Infusion ", React.createElement("b", null, rateText(p))) : null, " ", "·", " Ziel ", diuZielText(d), d.avg6 != null ? ` · Ø 6 h ${r0(d.avg6)} ml/h` : "", ss && d.nShift ? ` · Schicht ${r0(d.sumShift)} ml` : ` · 24 h ${r0(d.sum24)} ml`, (fkBy.diurow || []).length ? (fkBy.diurow || []).map((f) => " · ⚠ " + f.text).join("") : d.status === "low" ? " · ⚠ unter Ziel" : d.status === "lowx" ? " · unter Ziel" : d.status === "high" ? " · über Ziel" : "")), React.createElement(TransfDruck, { p, ss }), devsOf(p).length > 0 && React.createElement("div", { className: "pr pdev" }, React.createElement("span", { className: "l" }, React.createElement(Ico, { k: "devices" }), "Devices"), React.createElement("span", { className: "v" }, devsOf(p).map((d2, i) => React.createElement(React.Fragment, { key: d2.id }, i > 0 ? " · " : "", devFlag(d2) ? React.createElement("b", null, devText(d2)) : devText(d2))))), akl && React.createElement("div", { className: "pr pak st-" + akStatus(p).st }, React.createElement("span", { className: "l" }, React.createElement(Ico, { k: "antikoag" }), "Antikoag."), React.createElement("span", { className: "v" }, kwMed(akl), (fkBy.akrow || []).map((f, i) => React.createElement("b", { key: i }, " · ⚠ ", f.text.split(" — ").slice(1).join(" — "))))), (() => {
+      return React.createElement("div", { className: "pp" }, React.createElement("div", { className: "pp-h" }, React.createElement("span", { className: "zi" }, bedLabel(p)), React.createElement("span", { className: "nm" }, p.name || "ohne Namen"), React.createElement("span", { className: "tg" }, itsTag(p) ? `Tag ${itsTag(p)} · Aufn. ${fmtYMD(p.aufnahme)}` : "", p.info ? ` · ${p.info}` : "", p.gewicht ? ` · ${p.gewicht} kg` : ""), hasVAK(p) && React.createElement("span", { className: "pvak" }, "VAK"), React.createElement(DruckDiag, { p, c }), veKurz(p).length > 0 && React.createElement("span", { className: "ve" }, "VE: ", veKurz(p).join(", "))), ALLTAG ? React.createElement(React.Fragment, null, React.createElement(KursDruck, { p }), React.createElement(SchichtProcDruck, { p, ss })) : React.createElement("div", { className: "pr pverl" }, React.createElement("span", { className: "l" }, React.createElement(Ico, { k: "verlauf" }), "Verlauf"), React.createElement("span", { className: "v" }, React.createElement(VerlaufPrint, { p: druckP(p) }))), React.createElement(PbRestDruck, { p, ss }), uebBox && React.createElement("div", { className: "pubox" }, React.createElement("div", { className: "pubox-h" }, "⚑", " ", "Ü", "bergabe"), uebPunkte.map((x) => React.createElement("div", { key: x.id, className: "pubox-note" + (x.hot ? " hot" : "") }, x.hot ? "‼ " : "· ", kw(x.text))), flagged.map((it, i) => React.createElement("div", { key: i, className: "pubox-item" }, React.createElement("span", { className: "pubox-k" }, it.kind), kw(it.text)))), d.aus ? React.createElement(DiuAusDruck, { p, d }) : d.last != null && React.createElement("div", { className: "pr pdiu st-" + d.status }, React.createElement("span", { className: "l" }, React.createElement(Ico, { k: "diurese" }), "Diurese"), React.createElement("span", { className: "v" }, React.createElement("b", null, diuShort(d)), rateNow(p) ? React.createElement("span", { className: "prate" }, " · Infusion ", React.createElement("b", null, rateText(p))) : null, " ", "·", " Ziel ", diuZielText(d), d.avg6 != null ? ` · Ø 6 h ${r0(d.avg6)} ml/h` : "", ss && d.nShift ? ` · Schicht ${r0(d.sumShift)} ml` : ` · 24 h ${r0(d.sum24)} ml`, (fkBy.diurow || []).length ? (fkBy.diurow || []).map((f) => " · ⚠ " + f.text).join("") : d.status === "low" ? " · ⚠ unter Ziel" : d.status === "lowx" ? " · unter Ziel" : d.status === "high" ? " · über Ziel" : "")), React.createElement(TransfDruck, { p, ss }), devsOf(p).length > 0 && React.createElement("div", { className: "pr pdev" }, React.createElement("span", { className: "l" }, React.createElement(Ico, { k: "devices" }), "Devices"), React.createElement("span", { className: "v" }, devsOf(p).map((d2, i) => React.createElement(React.Fragment, { key: d2.id }, i > 0 ? " · " : "", devFlag(d2) ? React.createElement("b", null, devText(d2)) : devText(d2))))), akl && React.createElement("div", { className: "pr pak st-" + akStatus(p).st }, React.createElement("span", { className: "l" }, React.createElement(Ico, { k: "antikoag" }), "Antikoag."), React.createElement("span", { className: "v" }, kwMed(akl), (fkBy.akrow || []).map((f, i) => React.createElement("b", { key: i }, " · ⚠ ", f.text.split(" — ").slice(1).join(" — "))))), (() => {
         const abN = infektOf(p).therapie.filter((t) => !t.ende).map((t) => t.name);
         const isAb = (t) => abN.some((n) => t.indexOf(n) === 0);
         const rest = ml.all.filter((t) => !KAT_RE.test(t) && !isAb(t));
@@ -5166,7 +5337,7 @@ react-dom/cjs/react-dom.production.min.js:
         return td.length > 0 && React.createElement("div", { className: "pr pl ptodo" }, React.createElement("span", { className: "l" }, React.createElement(Ico, { k: "todo" }), "To-Do"), React.createElement("span", { className: "v" }, td.map((t) => React.createElement("span", { key: t.id, className: (t.done ? "d" : "o p" + t.prio) + (t.ueb ? " ueb" : "") }, t.ueb && React.createElement("span", { className: "pfl" }, "⚑", " "), kw(druckTxt(t.text))))));
       })(), React.createElement(TkPrintSlots, { p, ss }), React.createElement(KonsDruck, { p, ss }), React.createElement(LappenDruck, { p, ss }), orga.length > 0 && React.createElement("div", { className: "pr pl" }, React.createElement("span", { className: "l" }, React.createElement(Ico, { k: "orga" }), "Orga"), React.createElement("span", { className: "v" }, orga.map((o) => React.createElement("span", { key: o.id, className: (o.done ? "d" : "o") + (o.ueb ? " ueb" : "") }, o.ueb && React.createElement("span", { className: "pfl" }, "⚑", " "), kw(o.text))))), p.notiz && React.createElement("div", { className: "pr" }, React.createElement("span", { className: "l" }, React.createElement(Ico, { k: "notiz" }), "Notiz"), React.createElement("span", { className: "v" }, p.notiz)), schreib && React.createElement(SchreibRaum, { p, ss }), er.length > 0 && React.createElement(ErinnDruck, { p, er }), React.createElement("div", { className: "pr pvert" }, React.createElement("span", { className: "l" }, React.createElement(Ico, { k: "kontakt" }), "Vertretung"), React.createElement("span", { className: "v" }, React.createElement(VertrLine, { p }))));
     };
-    return React.createElement("div", { className: "paper" }, React.createElement("div", { className: "ph" }, React.createElement("h1", null, title), React.createElement("span", { className: "meta" }, meta)), state.shiftNote && React.createElement("div", { className: "pnote" }, state.shiftNote), mine.length === 0 && React.createElement("div", { className: "pempty" }, "Keine eigenen Patienten markiert."), mine.map((p) => isShorti(p) ? React.createElement(ShortiPrintBlock, { key: p.id, p, ss, art: "ueb" }) : isMinor(p) ? React.createElement(ALLTAG ? MinorPrintBlock : ImcPrintBlock, { key: p.id, p, ss }) : React.createElement(Block, { key: p.id, p })), withOthers && others.length > 0 && React.createElement(React.Fragment, null, React.createElement("div", { className: "psec" }, "Weitere Patienten der Station"), React.createElement("table", { className: "ptab" }, React.createElement("thead", null, React.createElement("tr", null, React.createElement("th", null, "Zi"), React.createElement("th", null, "Name"), React.createElement("th", null, "Hauptdiagnose"), React.createElement("th", null, "Diurese"), React.createElement("th", null, "zuletzt"), React.createElement("th", null, "Hauptproblem"))), React.createElement("tbody", null, others.map((p) => {
+    return React.createElement("div", { className: "paper" }, React.createElement("div", { className: "ph" }, React.createElement("h1", null, title), React.createElement("span", { className: "meta" }, meta)), state.shiftNote && React.createElement("div", { className: "pnote" }, state.shiftNote), mine.length === 0 && React.createElement("div", { className: "pempty" }, "Keine eigenen Patienten markiert."), mine.map((p) => isShorti(p) ? React.createElement(ShortiPrintBlock, { key: p.id, p, ss, art: "ueb" }) : isMinor(p) ? React.createElement(MinorPrintBlock, { key: p.id, p, ss }) : React.createElement(Block, { key: p.id, p })), withOthers && others.length > 0 && React.createElement(React.Fragment, null, React.createElement("div", { className: "psec" }, "Weitere Patienten der Station"), React.createElement("table", { className: "ptab" }, React.createElement("thead", null, React.createElement("tr", null, React.createElement("th", null, "Zi"), React.createElement("th", null, "Name"), React.createElement("th", null, "Hauptdiagnose"), React.createElement("th", null, "Diurese"), React.createElement("th", null, "zuletzt"), React.createElement("th", null, "Hauptproblem"))), React.createElement("tbody", null, others.map((p) => {
       const d = diuCalc(p, ss);
       return React.createElement("tr", { key: p.id }, React.createElement("td", null, bedLabel(p)), React.createElement("td", null, p.name || "—"), React.createElement("td", null, p.diagnose || "—"), React.createElement("td", null, d.last != null ? diuShort(d) : "—"), React.createElement("td", null, (last(verlaufAll(p)) || {}).text || "—"), React.createElement("td", null, hotEntries(p).map((x) => "■ " + x.e.text).join("; ") || "—"));
     })))), React.createElement("div", { className: "pfoot" }, React.createElement("span", null, "fett = Medikament oder Schlüsselereignis (z. B. Intubation, OP, Transfusion) · Rücksprache: ☐ offen, ✓ Ergebnis aus dieser Schicht · ", mode === "both" ? "Organsysteme: Datum umrandet = neu in dieser Schicht, grau = älterer Kontext · " : "", mode === "uebergabe" || mode === "both" ? "* Diurese automatisch auf Stunden verteilt · Verlauf: schwarz = Aufnahme und letzte 48 h, grau = älter, blauer Rahmen = OP · umrandet = Organsystem als Baustelle markiert · ⚠ automatisch erkannter relevanter Trend · ☐ Erinnerung · Unterstrichen = ⚑ für die Übergabe markiert · ■ Baustelle · ↗ gebessert · fett = wichtig · ‼ To-Do hoch · Organsysteme: letzter Stand + Neues, Labor je Organsystem: fett = ITS-relevant (z. B. Laktat ≥ 2, Hb < 8, p/F < 200, CRP ≥ 100, Leukos > 12) oder außerhalb der Norm und schlechter werdend, grau = im Normbereich, Pfeil = Trend zum Vorwert" : "* Diurese automatisch auf Stunden verteilt · Verlauf: schwarz = Aufnahme und letzte 48 h, grau = älter, blauer Rahmen = OP · umrandet = Organsystem als Baustelle markiert · ⚠ automatisch erkannter relevanter Trend · ☐ Erinnerung · ■ Hauptbaustelle · □ Baustelle · ↗ gebessert · fett = wichtig · ‼ To-Do hoch · ☐ offen · Labor je Organsystem: fett = ITS-relevant (z. B. Laktat ≥ 2, Hb < 8, p/F < 200, CRP ≥ 100, Leukos > 12) oder außerhalb der Norm und schlechter werdend, grau = im Normbereich, Pfeil = Trend zum Vorwert"), React.createElement("span", null, "Arbeitsdokument, keine Patientenakte. Aliasnamen.")), React.createElement("div", { className: "pfoot legend" }, "Abk", "ü", "rzungen: VKOF verbrannte K", "ö", "rperoberfl", "ä", "che ", "·", " VE Vorerkrankungen ", "·", " VAK Vollantikoagulation ", "·", " HI Herzindex ", "·", " GEDI global-enddiastolischer Volumenindex ", "·", " SVRI systemischer Gef", "ä", "ß", "widerstandsindex ", "·", " ELWI extravaskul", "ä", "rer Lungenwasserindex ", "·", " CPI Cardiac Power Index ", "·", " POD postoperativer Tag ", "·", " ", "Ø", " Mittelwert ", "·", " KDIGO Kidney Disease: Improving Global Outcomes ", "·", " NMH niedermolekulares Heparin ", "·", " UFH unfraktioniertes Heparin ", "·", " HIT heparininduzierte Thrombozytopenie ", "·", " CrCl Kreatinin-Clearance ", "·", " NA Noradrenalin ", "·", " FiO2 inspiratorische O2-Fraktion ", "·", " PEEP positiver endexspiratorischer Druck ", "·", " p/F Horovitz-Quotient ", "·", " IAP intraabdomineller Druck ", "·", " ", "ΔP Driving Pressure (Pinsp − PEEP)", " ", "·", " Pinsp inspiratorischer Druck ", "·", " ASB assistierte Spontanatmung ", "·", " BIPAP biphasischer positiver Atemwegsdruck ", "·", " MRSA methicillinresistenter S. aureus ", "·", " ESBL Extended-Spectrum-Betalaktamase ", "·", " SBT Spontanatmungsversuch ", "·", " HI Herzindex ", "·", " IHT Inhalationstrauma ", "·", " TXA Tranexamsäure ", "·", " EK Erythrozytenkonzentrat ", "·", " FFP Fresh Frozen Plasma ", "·", " BPS Behavioral Pain Scale ", "·", " NAS numerische Analogskala ", "·", " PRIS Propofol-Infusionssyndrom ", "·", " CrCl Kreatinin-Clearance (Cockcroft-Gault) ", "·", " eGFR geschätzte glomeruläre Filtrationsrate (CKD-EPI) ", "·", " IAH intraabdominelle Hypertension ", "·", " AIS Abbreviated Injury Score (Inhalationstrauma) ", "·", " CAM-ICU Confusion Assessment Method for the ICU ", "·", " ZVK zentraler Venenkatheter ", "·", " PVK peripherer Venenkatheter ", "·", " DK Dauerkatheter ", "·", " SPK suprapubischer Katheter ", "·", " EVD externe Ventrikeldrainage ", "·", " ICP intrakranieller Druck ", "·", " IBW Idealgewicht ", "·", " LL Antibiotika-Leitlinie der Rotationsklinik ", "·", " AB Antiinfektiva ", "·", " NA-Umrechnung mit Perfusor 5 mg/50 ml, abweichende Konzentration in eckigen Klammern"), React.createElement(ExtraLegende, { mine }));
@@ -5189,7 +5360,7 @@ react-dom/cjs/react-dom.production.min.js:
     const [todoOpt, setTodoOpt] = useState(TDP_DEFAULT);
     const mine = pats.filter((p) => p.mine);
     const blankPats = blankCount > 0 ? Array.from({ length: blankCount }).map(() => null) : mine.length ? mine : Array.from({ length: perPage }).map(() => null);
-    return React.createElement("div", null, React.createElement("div", { className: "druck-controls no-print" }, React.createElement("div", { className: "seg" }, React.createElement("button", { type: "button", className: mode === "both" ? "on" : "", onClick: () => setMode("both") }, "Schicht & Übergabe"), React.createElement("button", { type: "button", className: mode === "infekt" ? "on" : "", onClick: () => setMode("infekt") }, "Infektio / Mini-Visite"), React.createElement("button", { type: "button", className: mode === "shs" ? "on" : "", onClick: () => setMode("shs"), title: "Shorti: Arbeitsblatt für die eigene Schicht mit Platz zum Ergänzen" }, "Shorti · Schicht"), React.createElement("button", { type: "button", className: mode === "shu" ? "on" : "", onClick: () => setMode("shu"), title: "Shorti: Übergabeblatt für die Kollegen" }, "Shorti · Übergabe"), React.createElement("button", { type: "button", className: mode === "blanko" ? "on" : "", onClick: () => setMode("blanko") }, "Blanko"), React.createElement("button", { type: "button", className: mode === "check48" ? "on" : "", onClick: () => setMode("check48") }, "Checkliste 48 h"), (pats.some(b24Ok) || mode === "burn24") && React.createElement("button", { type: "button", className: mode === "burn24" ? "on" : "", onClick: () => setMode("burn24") }, "Verbrennung 24 h"), React.createElement("button", { type: "button", className: mode === "todo" ? "on" : "", onClick: () => setMode("todo") }, "To-Do-Liste")), mode === "burn24" ? React.createElement(Burn24Controls, { pats, sel: b24, setSel: setB24, start: b24Start, setStart: setB24Start }) : mode === "todo" ? React.createElement(TodoPrintControls, { opt: todoOpt, setOpt: setTodoOpt }) : mode === "check48" ? c48edit ? null : React.createElement(Check48Controls, { pats, sel: c48, setSel: setC48, setEdit: setC48edit }) : mode === "shs" || mode === "shu" ? React.createElement(ShortiPrintControls, null) : mode === "infekt" ? React.createElement(InfektPrintControls, null) : mode === "blanko" ? React.createElement(React.Fragment, null, React.createElement("div", { className: "seg" }, [3, 4, 5].map((n) => React.createElement("button", { type: "button", key: n, className: perPage === n ? "on" : "", onClick: () => setPerPage(n) }, n, "/Seite"))), React.createElement("button", { type: "button", className: "chip" + (blankData ? " on" : ""), onClick: () => setBlankData(!blankData), style: { minHeight: 44 } }, "Zimmer, Name, Diagnose, Labor (24 h) und laufende AB vorausfüllen"), React.createElement("div", { className: "seg" }, React.createElement("button", { type: "button", className: blankCount === 0 ? "on" : "", onClick: () => setBlankCount(0) }, "meine Patienten (", mine.length || perPage, ")"), [4, 8, 10].map((n) => React.createElement("button", { type: "button", key: n, className: blankCount === n ? "on" : "", onClick: () => setBlankCount(n) }, n, " leer")))) : React.createElement(React.Fragment, null, React.createElement("button", { type: "button", className: "chip" + (others ? " on" : ""), onClick: () => setOthers(!others), style: { minHeight: 44 } }, "weitere Patienten als Tabelle"), React.createElement("button", { type: "button", className: "chip" + (schreib ? " on" : ""), onClick: () => setSchreib(!schreib), style: { minHeight: 44 } }, "Schreibraum: Diurese-Raster + Notizen")), React.createElement("span", { className: "grow", style: { flex: 1 } }), React.createElement("button", { type: "button", className: "btn primary" + (mode === "check48" && c48edit ? " hidden" : ""), onClick: () => {
+    return React.createElement("div", null, React.createElement("div", { className: "druck-controls no-print" }, React.createElement("div", { className: "seg" }, React.createElement("button", { type: "button", className: mode === "both" ? "on" : "", onClick: () => setMode("both") }, "Schicht & Übergabe"), React.createElement("button", { type: "button", className: mode === "pblatt" ? "on" : "", onClick: () => setMode("pblatt"), title: "Eine DIN-A4-Seite je Patient zum Ausfüllen" }, "Patientenblatt A4"), React.createElement("button", { type: "button", className: mode === "infekt" ? "on" : "", onClick: () => setMode("infekt") }, "Infektio / Mini-Visite"), React.createElement("button", { type: "button", className: mode === "shs" ? "on" : "", onClick: () => setMode("shs"), title: "Shorti: Arbeitsblatt für die eigene Schicht mit Platz zum Ergänzen" }, "Shorti · Schicht"), React.createElement("button", { type: "button", className: mode === "shu" ? "on" : "", onClick: () => setMode("shu"), title: "Shorti: Übergabeblatt für die Kollegen" }, "Shorti · Übergabe"), React.createElement("button", { type: "button", className: mode === "blanko" ? "on" : "", onClick: () => setMode("blanko") }, "Blanko"), React.createElement("button", { type: "button", className: mode === "check48" ? "on" : "", onClick: () => setMode("check48") }, "Checkliste 48 h"), (pats.some(b24Ok) || mode === "burn24") && React.createElement("button", { type: "button", className: mode === "burn24" ? "on" : "", onClick: () => setMode("burn24") }, "Verbrennung 24 h"), React.createElement("button", { type: "button", className: mode === "todo" ? "on" : "", onClick: () => setMode("todo") }, "To-Do-Liste")), mode === "pblatt" ? React.createElement(PbControls, { pats }) : mode === "burn24" ? React.createElement(Burn24Controls, { pats, sel: b24, setSel: setB24, start: b24Start, setStart: setB24Start }) : mode === "todo" ? React.createElement(TodoPrintControls, { opt: todoOpt, setOpt: setTodoOpt }) : mode === "check48" ? c48edit ? null : React.createElement(Check48Controls, { pats, sel: c48, setSel: setC48, setEdit: setC48edit }) : mode === "shs" || mode === "shu" ? React.createElement(ShortiPrintControls, null) : mode === "infekt" ? React.createElement(InfektPrintControls, null) : mode === "blanko" ? React.createElement(React.Fragment, null, React.createElement("div", { className: "seg" }, [3, 4, 5].map((n) => React.createElement("button", { type: "button", key: n, className: perPage === n ? "on" : "", onClick: () => setPerPage(n) }, n, "/Seite"))), React.createElement("button", { type: "button", className: "chip" + (blankData ? " on" : ""), onClick: () => setBlankData(!blankData), style: { minHeight: 44 } }, "Zimmer, Name, Diagnose, Labor (24 h) und laufende AB vorausfüllen"), React.createElement("div", { className: "seg" }, React.createElement("button", { type: "button", className: blankCount === 0 ? "on" : "", onClick: () => setBlankCount(0) }, "meine Patienten (", mine.length || perPage, ")"), [4, 8, 10].map((n) => React.createElement("button", { type: "button", key: n, className: blankCount === n ? "on" : "", onClick: () => setBlankCount(n) }, n, " leer")))) : React.createElement(React.Fragment, null, React.createElement("button", { type: "button", className: "chip" + (others ? " on" : ""), onClick: () => setOthers(!others), style: { minHeight: 44 } }, "weitere Patienten als Tabelle"), React.createElement("button", { type: "button", className: "chip" + (schreib ? " on" : ""), onClick: () => setSchreib(!schreib), style: { minHeight: 44 } }, "Schreibraum: Diurese-Raster + Notizen")), React.createElement("span", { className: "grow", style: { flex: 1 } }), React.createElement("button", { type: "button", className: "btn primary" + (mode === "check48" && c48edit ? " hidden" : ""), onClick: () => {
       if (mode === "check48") {
         const t = c48MissText(pats, c48);
         if (t) {
@@ -5198,7 +5369,7 @@ react-dom/cjs/react-dom.production.min.js:
         }
       }
       window.print();
-    } }, "Drucken / als PDF")), mode === "both" && !state.shiftStart && React.createElement("div", { className: "banner no-print" }, "Keine Schicht gestartet — gedruckt wird der aktuelle Stand, Neues aus der Schicht kann nicht markiert werden."), React.createElement(MkArea, { mode }, mode === "burn24" ? React.createElement(Burn24Area, { pats, sel: b24, start: b24Start, ss: state.shiftStart }) : mode === "todo" ? React.createElement(TodoPrintDoc, { state, pats, opt: todoOpt }) : mode === "check48" ? React.createElement(Check48Area, { pats, sel: c48, edit: c48edit, setEdit: setC48edit, onUpd, onNew }) : mode === "blanko" ? React.createElement(BlankDoc, { patients: blankPats, perPage, withData: blankData && blankCount === 0, shiftStart: state.shiftStart }) : mode === "shs" || mode === "shu" ? React.createElement(ShortiPrintDoc, { state, pats, art: mode === "shu" ? "ueb" : "schicht" }) : mode === "infekt" ? React.createElement(InfektPrintDoc, { state, pats }) : React.createElement(PrintDoc, { state, pats, mode, withOthers: others, schreib })));
+    } }, "Drucken / als PDF")), mode === "both" && !state.shiftStart && React.createElement("div", { className: "banner no-print" }, "Keine Schicht gestartet — gedruckt wird der aktuelle Stand, Neues aus der Schicht kann nicht markiert werden."), mode === "pblatt" ? React.createElement(PbArea, { state, pats, onUpd }) : React.createElement(MkArea, { mode }, mode === "burn24" ? React.createElement(Burn24Area, { pats, sel: b24, start: b24Start, ss: state.shiftStart }) : mode === "todo" ? React.createElement(TodoPrintDoc, { state, pats, opt: todoOpt }) : mode === "check48" ? React.createElement(Check48Area, { pats, sel: c48, edit: c48edit, setEdit: setC48edit, onUpd, onNew }) : mode === "blanko" ? React.createElement(BlankDoc, { patients: blankPats, perPage, withData: blankData && blankCount === 0, shiftStart: state.shiftStart }) : mode === "shs" || mode === "shu" ? React.createElement(ShortiPrintDoc, { state, pats, art: mode === "shu" ? "ueb" : "schicht" }) : mode === "infekt" ? React.createElement(InfektPrintDoc, { state, pats }) : React.createElement(PrintDoc, { state, pats, mode, withOthers: others, schreib })));
   }
   function BriefView({ p, meds, onMeds, onBack, onUpdate, onToast }) {
     const saved = p.brief || {};
@@ -7292,7 +7463,8 @@ react-dom/cjs/react-dom.production.min.js:
     }, []);
     if (c48) return React.createElement(Check48Mask, { p: props.p, onUpdate: props.onUpdate, onClose: () => setC48(false) });
     if (isShorti(props.p)) return React.createElement(ShortiPatient, props);
-    return slim ? React.createElement(ALLTAG ? SimplePatient : ImcPatient, { ...props, onC48: () => setC48(true) }) : React.createElement(PatientViewTabs, { ...props, onC48: () => setC48(true) });
+    if (isBlatt(props.p)) return React.createElement(BlattPatient, props);
+    return slim ? React.createElement(SimplePatient, { ...props, onC48: () => setC48(true) }) : React.createElement(PatientViewTabs, { ...props, onC48: () => setC48(true) });
   }
   function Liste(props) {
     return React.createElement(ListeFull, { ...props });
@@ -9178,7 +9350,7 @@ function tkRules(p, ss) {
   ckSerieTk(p, push, tl);
   if (sb && !(tl("sbt") && now - tl("sbt") < 24 * H)) push({ k: "sbt", due: now, bind: { t: "sbt" }, text: `SBT prüfen (PEEP ${fmtN(sb.peep)}, ASB ${fmtN(sb.asb)} ≤ 10)${sb.notes.length ? " — vorher klären: " + sb.notes.join(", ") : ""}` });
   const R2 = R.filter((r) => r.k !== "mon");
-  return p && (isMinor(p) || isShorti(p)) ? R2.filter((r) => TK_SLIM_AUS.indexOf(r.k) < 0) : R2;
+  return p && (isMinor(p) || isShorti(p) || isBlatt(p)) ? R2.filter((r) => TK_SLIM_AUS.indexOf(r.k) < 0) : R2;
 }
 const TK_CONV = ["iap", "diu", "ret", "mon", "stuhl", "vw", "sbt"];
 function erinnAuto(p, ss) {
@@ -10799,7 +10971,7 @@ function TvStatusWords({ p, onUpdate }) {
 function TvHead({ p, onBack, onEdit, onScores, onBrief, onC48, onUpdate, onRund, rundTxt }) {
   const tag = itsTag(p), bt = hasBurn(p) ? burnTagText(p) : "", vk = burnOf(p).vkof;
   const meta = [tag ? `Tag ${tag} · Aufnahme ${fmtYMD(p.aufnahme)}` : "", bt ? bt + (vk ? ` · VKOF ${vk} %` : "") : "", p.info || "", p.gewicht ? `${p.gewicht} kg` : ""].filter(Boolean);
-  return /* @__PURE__ */ React.createElement("div", { className: "tvhead" }, /* @__PURE__ */ React.createElement("div", { className: "tvh1" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "iconbtn tvback", onClick: onBack, "aria-label": "Zurück zum Zimmerplan" }, "‹"), /* @__PURE__ */ React.createElement("span", { className: "bedtag" }, bedLabel(p)), /* @__PURE__ */ React.createElement("h1", null, p.name || "ohne Namen"), /* @__PURE__ */ React.createElement("span", { className: "tvmeta" }, meta.join(" · ")), /* @__PURE__ */ React.createElement(VAKBadge, { p }), /* @__PURE__ */ React.createElement(CicaBadge, { p }), /* @__PURE__ */ React.createElement("span", { className: "grow" }), /* @__PURE__ */ React.createElement("button", { type: "button", className: "minetoggle" + (p.mine ? " on" : ""), onClick: () => onUpdate((x) => ({ ...x, mine: !x.mine })) }, /* @__PURE__ */ React.createElement("span", { className: "dot" + (p.mine ? " on" : "") }), p.mine ? "Mein Patient" : "Anderer Arzt")), /* @__PURE__ */ React.createElement("div", { className: "tvh2" }, /* @__PURE__ */ React.createElement("div", { className: "diag-row tvdiag" }, /* @__PURE__ */ React.createElement("span", { className: "lb" }, "Hauptdiagnose"), /* @__PURE__ */ React.createElement(DiagInput, { value: p.diagnose || "", onChange: (val) => onUpdate((x) => ({ ...x, diagnose: val })) })), /* @__PURE__ */ React.createElement("div", { className: "tvacts" }, /* @__PURE__ */ React.createElement(TvStatusWords, { p, onUpdate }), onRund && /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn rundbtn", onClick: onRund, title: "einmal über den Patienten — Checkliste mit Sprungzielen" }, /* @__PURE__ */ React.createElement(Ico, { k: "rund" }), " Rundgang", rundTxt ? " " + rundTxt : ""), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn imcbtn", onClick: () => onUpdate((x) => ALLTAG ? { ...x, major: false } : { ...x, imc: true }), title: ALLTAG ? "nur dieser Patient: einfache Maske (minor)" : "nur dieser Patient: IMC-Ansicht für Post-OP, Lappen, wenig Intensivtherapie" }, ALLTAG ? "→ einfache Maske" : "→ IMC"), React.createElement(ShortiBtn, { onUpdate }), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", onClick: onEdit }, "Stammdaten"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", onClick: onScores }, "Scores"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn blue", onClick: onBrief }, "Arztbrief"))), React.createElement(QuickVerlauf, { p, onUpdate }));
+  return /* @__PURE__ */ React.createElement("div", { className: "tvhead" }, /* @__PURE__ */ React.createElement("div", { className: "tvh1" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "iconbtn tvback", onClick: onBack, "aria-label": "Zurück zum Zimmerplan" }, "‹"), /* @__PURE__ */ React.createElement("span", { className: "bedtag" }, bedLabel(p)), /* @__PURE__ */ React.createElement("h1", null, p.name || "ohne Namen"), /* @__PURE__ */ React.createElement("span", { className: "tvmeta" }, meta.join(" · ")), /* @__PURE__ */ React.createElement(VAKBadge, { p }), /* @__PURE__ */ React.createElement(CicaBadge, { p }), /* @__PURE__ */ React.createElement("span", { className: "grow" }), /* @__PURE__ */ React.createElement("button", { type: "button", className: "minetoggle" + (p.mine ? " on" : ""), onClick: () => onUpdate((x) => ({ ...x, mine: !x.mine })) }, /* @__PURE__ */ React.createElement("span", { className: "dot" + (p.mine ? " on" : "") }), p.mine ? "Mein Patient" : "Anderer Arzt")), /* @__PURE__ */ React.createElement("div", { className: "tvh2" }, /* @__PURE__ */ React.createElement("div", { className: "diag-row tvdiag" }, /* @__PURE__ */ React.createElement("span", { className: "lb" }, "Hauptdiagnose"), /* @__PURE__ */ React.createElement(DiagInput, { value: p.diagnose || "", onChange: (val) => onUpdate((x) => ({ ...x, diagnose: val })) })), /* @__PURE__ */ React.createElement("div", { className: "tvacts" }, /* @__PURE__ */ React.createElement(TvStatusWords, { p, onUpdate }), onRund && /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn rundbtn", onClick: onRund, title: "einmal über den Patienten — Checkliste mit Sprungzielen" }, /* @__PURE__ */ React.createElement(Ico, { k: "rund" }), " Rundgang", rundTxt ? " " + rundTxt : ""), ALLTAG && React.createElement("button", { type: "button", className: "btn imcbtn", onClick: () => onUpdate((x) => ({ ...x, major: false })), title: "nur dieser Patient: einfache Maske (minor)" }, "→ einfache Maske"), React.createElement(BlattBtn, { onUpdate }), React.createElement(ShortiBtn, { onUpdate }), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", onClick: onEdit }, "Stammdaten"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", onClick: onScores }, "Scores"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn blue", onClick: onBrief }, "Arztbrief"))), React.createElement(QuickVerlauf, { p, onUpdate }), React.createElement(PatCtx.Consumer, null, (c) => React.createElement(PbRest, { p, ss: c && c.ss })));
 }
 function TvTile({ label, main, sub, st, onGo, wide }) {
   return /* @__PURE__ */ React.createElement("button", { type: "button", className: "tvtile st-" + (st || "none") + (wide ? " wide" : ""), onClick: onGo }, /* @__PURE__ */ React.createElement("span", { className: "tvtile-h" }, /* @__PURE__ */ React.createElement("span", null, TILE_ICO[label] ? /* @__PURE__ */ React.createElement(Ico, { k: TILE_ICO[label] }) : null, label), st && st !== "none" && /* @__PURE__ */ React.createElement("span", { className: "tvpill st-" + st }, TV_ST_LABEL[st])), /* @__PURE__ */ React.createElement("span", { className: "tvtile-v" }, main), sub && /* @__PURE__ */ React.createElement("span", { className: "tvtile-s" }, sub));
@@ -14524,36 +14696,12 @@ function ImcKatRow({ p, onUpdate }) {
     setAnders(false);
   } })), rce("span", { className: "imc-t" }, st.ok ? "in dieser Schicht dokumentiert" : "in dieser Schicht noch nicht abgefragt", " · Perfusor ", fmtN(naMgOf(p)), " mg/50 ml", kg ? ` · 0,1 µg/kg/min ≈ ${fmtN(naMlOf(p, 0.1))} ml/h` : " · Gewicht fehlt für ml/h", ug ? ` · aktuell ≈ ${fmtN(naMlOf(p, ug))} ml/h` : "", krit ? ` · kritischer Anstieg (+${Math.round(krit.tr.rel * 100)} %)` : ""));
 }
-function ImcCheck({ p, onUpdate }) {
-  const set = (it, v) => onUpdate((x) => {
-    const td = imcToday(x, it);
-    if (td && imcVal(td) === v) return x;
-    return imcSet(x, it, v);
-  });
-  const n = IMC_CHECK.filter((it) => imcToday(p, it)).length;
-  return rce("section", { className: "tvcard imc-check" }, rce("div", { className: "tvcard-h" }, rce("h2", null, rce(Ico, { k: "check48" }), " Tagescheck"), rce("span", { className: "tag" }, n, " / ", IMC_CHECK.length, " heute ", rce(Info, { t: "antippen = mit Uhrzeit dokumentiert, fließt in Druck und Arztbrief" }))), rce(ImcKatRow, { p, onUpdate }), IMC_CHECK.map((it) => {
-    const td = imcToday(p, it), la = td || imcLast(p, it), cur = td ? imcVal(td) : null;
-    return rce("div", { key: it.k, className: "imc-row" + (td ? IMC_BAD.test(cur) ? " bad" : " ok" : "") }, rce("span", { className: "imc-l" }, it.l), rce("span", { className: "imc-o" }, it.o.map((o) => rce("button", { type: "button", key: o, className: "chip sm" + (cur === o ? " on" : "") + (IMC_BAD.test(o) ? " warnc" : ""), "aria-pressed": cur === o, onClick: () => set(it, o) }, o))), rce("span", { className: "imc-t" }, td ? fmtT(td.t) : la ? `zuletzt ${crsD(la.t)}: ${imcVal(la)}` : "—"));
-  }));
-}
 function ImcCheckMini({ p }) {
   const kat = pflKatText(p);
   return rce("div", { className: "imc-mini" }, rce("span", { className: "imc-m" + (kat ? " bad" : "") }, "Katecholamine: ", kat || "keine"), IMC_CHECK.filter((it) => it.k !== "atmung" && it.k !== "drain").map((it) => {
     const td = imcToday(p, it), v = imcVal(td);
     return rce("span", { key: it.k, className: "imc-m" + (td ? IMC_BAD.test(v) ? " bad" : " ok" : "") }, it.l, ": ", v || "—");
   }));
-}
-function ImcLage({ p, ss }) {
-  const pod = imcPod(p), nx = nextEingriff(p);
-  const kat = medGroup(p, KAT_RE);
-  const ab = infektOf(p).therapie.filter((t) => !t.ende);
-  const dv = devsOf(p);
-  const ve = last(ventEntries(p));
-  const F = fokusDedupe(p, fokusAuto(p, ss)).slice(0, 5), he = hotEntries(p);
-  const ml0 = medsLine(p);
-  const ml = [...ml0.man, ...ml0.auto].filter((t) => !KAT_RE.test(t));
-  const row = (l, v, cls) => v ? rce("div", { className: "sl2-r" + (cls ? " " + cls : "") }, rce("span", { className: "lb" }, l), rce("span", { className: "v" }, v)) : null;
-  return rce("section", { className: "tvcard imc-lage" }, rce("div", { className: "tvcard-h" }, rce("h2", null, "Lage"), React.createElement(Info, { t: "automatisch aus den vorhandenen Daten" })), (he.length > 0 || F.length > 0) && rce("div", { className: "sl2-fokus" }, he.map((x) => rce("span", { key: x.e.id, className: "sl2-f lvl-e" }, "! ", x.e.text)), F.map((f, i) => rce("span", { key: i, className: "sl2-f lvl-" + f.lvl }, f.text))), row("OP", pod ? `POD ${pod.d} · ${pod.o.text}${pod.o.befund ? " — " + pod.o.befund : ""}` : ""), row("geplant", nx ? eingriffKurz(nx) : ""), row("Katecholamine", kat.length ? rce(React.Fragment, null, kat.map((m, i) => rce(React.Fragment, { key: i }, i ? " · " : "", m.up ? rce("b", null, m.text) : m.text)), naKritisch(p) ? rce("b", { className: "imc-warn" }, " — kritischer Anstieg") : null) : "keine", kat.length ? "warn" : ""), row("Atmung", ve ? ve.vent ? ventText(ve.vent) : ve.text : ""), row("Medikation", ml.length ? ml.map((t, i) => rce(React.Fragment, { key: i }, i ? " · " : "", kwMed(t))) : ""), row("Antiinfektiva", ab.map((t) => t.name + (abTag(t) ? " Tag " + abTag(t) : "")).join(" · ")), row("Antikoag.", akOf(p) ? akLine(p) : ""), row("Zugänge", dv.length ? dv.map((d, i) => rce(React.Fragment, { key: d.id }, i ? " · " : "", devFlag(d) ? rce("b", null, devText(d)) : devText(d))) : ""));
 }
 function ImcVerlegung({ p, onUpdate, onBrief }) {
   const v = p.verlegung || {}, st = v.st || {};
@@ -14568,46 +14716,15 @@ function ImcVerlegung({ p, onUpdate, onBrief }) {
   const n = VERLEG_ST.filter(([k]) => verlegOn(p, k)).length;
   return rce("section", { className: "tvcard imc-verl" }, rce("div", { className: "tvcard-h" }, rce("h2", null, rce(Ico, { k: "plane" }), " Verlegung"), rce("span", { className: "tag" }, n, " / ", VERLEG_ST.length, " erledigt")), rce("div", { className: "chips imc-ziel" }, VERLEG_ZIELE.map((z) => rce("button", { type: "button", key: z, className: "chip sm" + (v.ziel === z ? " on" : ""), onClick: () => set({ ziel: v.ziel === z ? "" : z }) }, z))), rce("label", { className: "imc-datum" }, rce("span", { className: "lb" }, "geplant am"), rce("input", { type: "date", value: v.datum || "", onChange: (e) => set({ datum: e.target.value }) }), v.datum && rce("span", { className: "tag" }, tagLabel(v.datum))), rce("div", { className: "imc-verl-st" }, VERLEG_ST.map(([k, l]) => rce("button", { type: "button", key: k, className: "tvstw-b" + (verlegOn(p, k) ? " on" : ""), onClick: () => tog(k), "aria-pressed": verlegOn(p, k) }, rce("span", { className: "tvbox", "aria-hidden": "true" }, verlegOn(p, k) ? "✓" : ""), l, k !== "brief" && st[k] ? rce("small", null, " ", fmtT(st[k])) : null))), onBrief && rce("button", { type: "button", className: "btn sm blue", onClick: onBrief }, rce(Ico, { k: "brief" }), " Arztbrief schreiben"));
 }
-function ImcPatient({ p, pats, onOpenPat, shiftStart, onBack, onEdit, onUpdate, onC48, onWord, onBrief, infektioUrl }) {
-  const onUpdRaw = onUpdate;
-  onUpdate = (fn) => onUpdRaw((x) => postUpdate(x, typeof fn === "function" ? fn(x) : fn));
-  const ss = shiftStart, pod = imcPod(p);
-  const meta = [itsTag(p) ? `Tag ${itsTag(p)}` : "", pod ? `POD ${pod.d}` : "", hasBurn(p) ? burnTagText(p) + (burnVk(p) != null ? ` · VKOF ${fmtN(burnVk(p))} %` : "") : "", p.info || "", patGewicht(p) ? patGewicht(p) + " kg" : "", veKurz(p).length ? "VE: " + veKurz(p).join(", ") : ""].filter(Boolean).join(" · ");
-  return rce(PatCtx.Provider, { value: { p, ss, onUpdate } }, rce("div", { className: "tv" }, rce(TvRail, { pats, cur: p.id, onOpen: onOpenPat, onBack }), rce("div", { className: "tvmain" }, rce("div", { className: "imcview" }, rce("div", { className: "slimhead imchead" }, rce("button", { type: "button", className: "iconbtn", onClick: onBack, "aria-label": "Zurück" }, "‹"), rce("span", { className: "bedtag" }, bedLabel(p)), rce("h1", null, p.name || "ohne Namen"), rce("span", { className: "imcbadge" }, "IMC"), rce(CicaBadge, { p }), rce("span", { className: "grow" }), rce("button", { type: "button", className: "btn sm imcbtn", onClick: () => onUpdate((x) => ({ ...x, imc: false })), title: "nur dieser Patient: zurück in die ITS-Ansicht mit allen Reitern" }, "→ ITS"), rce(ShortiBtn, { onUpdate, cls: "sm" }), rce("button", { type: "button", className: "btn sm ghost", onClick: onEdit }, "Stammdaten"), onBrief && rce("button", { type: "button", className: "btn sm blue", onClick: onBrief }, "Arztbrief")), rce("div", { className: "slimmeta" }, meta), rce("div", { className: "diag-row" }, rce("span", { className: "lb", style: { paddingTop: 12 } }, "Diagnose"), rce(DiagInput, { value: p.diagnose || "", onChange: (val) => onUpdate((x) => ({ ...x, diagnose: val })) })), rce(QuickVerlauf, { p, onUpdate }), rce(SchockKarte, { p, ss: shiftStart, onUpdate }), c48InWindow(p) && rce("div", { className: "row", style: { gap: 8, margin: "4px 0" } }, rce("button", { type: "button", className: "btn sm", onClick: onC48 }, rce(Ico, { k: "check48" }), " Checkliste 48 h")), rce("div", { className: "imc-grid" }, rce("div", { className: "imc-col" }, rce(FoldOpenCtx.Provider, { value: true }, rce(LappenPanel, { p, onUpdate })), rce(ImcCheck, { p, onUpdate }), rce(SlimUeb, { p, onUpdate }), rce(SlimTodo2, { p, onUpdate })), rce("div", { className: "imc-col" }, rce(ImcLage, { p, ss }), rce("section", { className: "tvcard imc-labs" }, rce("div", { className: "tvcard-h" }, rce("h2", null, rce(Ico, { k: "labor" }), " Labor"), React.createElement(Info, { t: "Wert eintragen, Enter" })), rce("div", { className: "sllabs" }, IMC_LABS.map((n) => rce(SlimLabTile, { key: n, p, n, onUpdate })))), rce(SimpleInfekt, { p, onUpdate, shiftStart, infektioUrl, onWord }), rce(KonsCard, { p, onUpdate, compact: true }), rce(ImcVerlegung, { p, onUpdate, onBrief }), rce("section", { className: "tvcard imc-verlauf" }, rce("div", { className: "tvcard-h" }, rce("h2", null, rce(Ico, { k: "verlauf" }), " Verlauf")), rce(VerlaufPrint, { p, compact: true })))), rce(ItsDaten, { p, onUpdate, shiftStart, infektioUrl, onWord }), rce(WisSop, { p, onWord })))));
-}
 function ImcCards({ pats, onOpen, onUpd }) {
   if (!pats || !pats.length) return null;
-  return rce("div", { className: "imcsec" }, rce("h2", null, rce("span", { className: "imcbadge" }, ALLTAG ? "einfach" : "IMC"), ALLTAG ? " Patienten mit einfacher Maske (" : " Patienten in IMC-Ansicht (", pats.length, ")"), rce("div", { className: "slimgrid imc-cards" }, pats.map((p) => {
+  return rce("div", { className: "imcsec" }, rce("h2", null, rce("span", { className: "imcbadge" }, "einfach"), " Patienten mit einfacher Maske (", pats.length, ")"), rce("div", { className: "slimgrid imc-cards" }, pats.map((p) => {
     const u = onUpd ? (fn) => onUpd(p.id, fn) : null;
     const pod = imcPod(p);
     const lst = lappenStart(p), lk = lst ? lappenKette(p, lst) : null;
     const ko = konsOffen(p), v = p.verlegung || {};
-    return rce("div", { key: p.id, className: "slimcard sl2c imc-card" }, rce("button", { type: "button", className: "slimcard-h", onClick: () => onOpen(p.id) }, rce("span", { className: "bedtag" }, bedLabel(p)), rce("b", null, p.name || "ohne Namen"), !ALLTAG && rce("span", { className: "imctag" }, "IMC"), rce("span", { className: "tag" }, [itsTag(p) ? "Tag " + itsTag(p) : "", pod ? "POD " + pod.d : ""].filter(Boolean).join(" · "))), rce("div", { className: "slimdiag" }, p.diagnose || rce("span", { className: "dim" }, "keine Diagnose")), lk && rce("div", { className: "imc-lap" + (lk.overdue ? " over" : "") }, rce(Ico, { k: "lappen" }), " Lappen: ", lk.overdue ? `Kontrolle überfällig seit ${lapHM(lk.next)}` : `nächste Kontrolle ${lapHM(lk.next)}`), rce(ImcCheckMini, { p }), rce(ImcInfMini, { p }), ALLTAG && rce(ProcMini, { p }), ko.length > 0 && rce("div", { className: "imc-kons" }, rce(Ico, { k: "kontakt" }), " ", ko.map((k) => `${k.fach}${k.st === "angefragt" ? " (angefragt)" : " (anfragen)"}`).join(" · ")), (v.ziel || v.datum) && rce("div", { className: "imc-vl" }, rce(Ico, { k: "plane" }), " ", [v.ziel, v.datum ? tagLabel(v.datum) : "", verlegOn(p, "zusage") ? "Bett zugesagt" : verlegOn(p, "bett") ? "Bett angefragt" : ""].filter(Boolean).join(" · ")), u && rce(SlimUeb, { p, onUpdate: u, kurz: true }), u && rce(SlimTodo2, { p, onUpdate: u }));
+    return rce("div", { key: p.id, className: "slimcard sl2c imc-card" }, rce("button", { type: "button", className: "slimcard-h", onClick: () => onOpen(p.id) }, rce("span", { className: "bedtag" }, bedLabel(p)), rce("b", null, p.name || "ohne Namen"), rce("span", { className: "tag" }, [itsTag(p) ? "Tag " + itsTag(p) : "", pod ? "POD " + pod.d : ""].filter(Boolean).join(" · "))), rce("div", { className: "slimdiag" }, p.diagnose || rce("span", { className: "dim" }, "keine Diagnose")), lk && rce("div", { className: "imc-lap" + (lk.overdue ? " over" : "") }, rce(Ico, { k: "lappen" }), " Lappen: ", lk.overdue ? `Kontrolle überfällig seit ${lapHM(lk.next)}` : `nächste Kontrolle ${lapHM(lk.next)}`), rce(ImcCheckMini, { p }), rce(ImcInfMini, { p }), ALLTAG && rce(ProcMini, { p }), ko.length > 0 && rce("div", { className: "imc-kons" }, rce(Ico, { k: "kontakt" }), " ", ko.map((k) => `${k.fach}${k.st === "angefragt" ? " (angefragt)" : " (anfragen)"}`).join(" · ")), (v.ziel || v.datum) && rce("div", { className: "imc-vl" }, rce(Ico, { k: "plane" }), " ", [v.ziel, v.datum ? tagLabel(v.datum) : "", verlegOn(p, "zusage") ? "Bett zugesagt" : verlegOn(p, "bett") ? "Bett angefragt" : ""].filter(Boolean).join(" · ")), u && rce(SlimUeb, { p, onUpdate: u, kurz: true }), u && rce(SlimTodo2, { p, onUpdate: u }));
   })));
-}
-const IMC_DRUCK_LEGENDE = "IMC-Patienten: Tagescheck fett = auffällig, grau mit Datum = nicht von heute · Rücksprache ☐ offen, ✓ Ergebnis · Abkürzungen: IMC Intermediate Care · POD postoperativer Tag · NAS numerische Analogskala (Schmerz) · RR Blutdruck · O2 Sauerstoff · HFNC High-Flow-Nasenkanüle · DK Dauerkatheter · VW Verbandswechsel · Hb Hämoglobin · Leukos Leukozyten · CRP C-reaktives Protein · Krea Kreatinin · K+ Kalium · Na+ Natrium · ZVK zentraler Venenkatheter · PVK periphere Venenverweilkanüle · NA Noradrenalin · Katecholam. Katecholamine · Beatmung/Infektio: fett = aktueller Stand bzw. laufende Therapie · AB Antibiotika/Antiinfektiva · NIV nichtinvasive Beatmung · TK Trachealkanüle";
-function ImcPrintBlock({ p, ss }) {
-  const pr = (ico, l, v, cls) => rce("div", { className: "pr" + (cls ? " " + cls : "") }, rce("span", { className: "l" }, rce(Ico, { k: ico }), l), rce("span", { className: "v" }, v));
-  const pod = imcPod(p), nx = nextEingriff(p);
-  const todos = (p.todos || []).filter((t) => !t.done).sort(sortTodos);
-  const leer = Math.max(2, 5 - todos.length);
-  const ml0 = medsLine(p), ml = [...ml0.man, ...ml0.auto].filter((t) => !KAT_RE.test(t));
-  const katP = medGroup(p, KAT_RE);
-  const ab = infektOf(p).therapie.filter((t) => !t.ende);
-  const ck = IMC_CHECK.map((it) => [it, imcLast(p, it)]).filter(([, e]) => e);
-  const v = p.verlegung || {};
-  const vst = VERLEG_ST.filter(([k]) => verlegOn(p, k)).map(([, l]) => l);
-  const dv = devsOf(p);
-  return rce("div", { className: "pp spp imcpp" }, rce("div", { className: "pph" }, rce("span", { className: "pbed" }, bedLabel(p)), rce("b", { className: "pname" }, p.name || "ohne Namen"), rce("span", { className: "pimc" }, "IMC"), rce("span", { className: "pmeta" }, [itsTag(p) ? "Tag " + itsTag(p) : "", pod ? "POD " + pod.d : "", hasBurn(p) ? burnTagText(p) + (burnVk(p) != null ? ` · VKOF ${fmtN(burnVk(p))} %` : "") : "", patGewicht(p) ? patGewicht(p) + " kg" : ""].filter(Boolean).join(" · "))), rce("div", { className: "pdx" }, p.diagnose || "—", veKurz(p).length ? rce("span", { className: "pmeta" }, " · VE: ", veKurz(p).join(", ")) : null), rce(SlimPrUeb, { p, ss }), pr("verlauf", "Verlauf", rce(VerlaufPrint, { p: druckP(p) })), (pod || nx) && pr("op", "OP", [pod ? `POD ${pod.d} · ${pod.o.text}` : "", nx ? `geplant: ${eingriffKurz(nx)}` : ""].filter(Boolean).join(" · ")), pr("kreislauf", "Katecholam.", katP.length ? katP.map((m, i) => rce(React.Fragment, { key: i }, i ? " · " : "", rce("b", null, m.text))) : "keine"), ck.length > 0 && pr("check48", "Tagescheck", ck.map(([it, e], i) => {
-    const val = imcVal(e), heute = ymdOf(new Date(e.t)) === todayYMD();
-    return rce("span", { key: it.k, className: heute ? "" : "pmut" }, i ? " · " : "", it.l, ": ", IMC_BAD.test(val) ? rce("b", null, val) : val, heute ? "" : ` (${crsD(e.t)})`);
-  })), pr("labor", "Labor", rce("span", { className: "plabs slabs" }, IMC_LABS.map((n) => {
-    const l = (p.labs || {})[n];
-    const vals = l ? (l.vals || []).slice(-2) : [];
-    const sig = l ? labCmp(n, l.vals).sig : null;
-    const tr = l ? labTrend(l.vals, n) : "";
-    return rce("span", { key: n, className: "pl1" + (sig ? " sig" : "") + labRefCls(n, l ? l.vals : []) }, sig && rce("span", { className: "psig" }, "⚠"), rce("span", { className: "pln" }, n), " ", vals.length ? vals.map((x, i) => rce("span", { key: x.id, className: i === vals.length - 1 ? "lcur" : "lold" }, i > 0 && rce("span", { className: "sp" }, "›"), x.v)) : "—", tr ? rce("span", { className: "tr" }, " ", tr) : null);
-  }))), ml.length > 0 && pr("meds", "Medis", ml.map((t, i) => rce(React.Fragment, { key: i }, i ? " · " : "", kwMed(t))), "pmeds"), rce(ImcKursInf, { p }), akOf(p) && pr("antikoag", "Antikoag.", kwMed(akLine(p)), "pak"), dv.length > 0 && pr("devices", "Zugänge", dv.map((d, i) => rce(React.Fragment, { key: d.id }, i ? " · " : "", devFlag(d) ? rce("b", null, devText(d)) : devText(d)))), rce(KonsDruck, { p, ss }), (v.ziel || v.datum || vst.length > 0) && pr("plane", "Verlegung", [v.ziel, v.datum ? `geplant ${tagLabel(v.datum)} (${fmtYMD(v.datum)})` : "", ...vst].filter(Boolean).join(" · ")), rce(ItsRestDruck, { p, ss }), rce("div", { className: "stodobox" }, rce("div", { className: "sth" }, "To-Do"), todos.map((t) => rce("div", { key: t.id, className: "stl" }, "☐ ", t.prio === 1 ? "‼ " : "", t.text)), Array.from({ length: leer }, (_, i) => rce("div", { key: "e" + i, className: "stl empty" }, "☐"))), rce(TkPrintSlots, { p, ss }));
 }
 /* --- Ernährung: Fresubin Hepa (Fresenius Kabi, Sondennahrung: 1,3 kcal/ml, 4 g Protein, 4,7 g Fett, 17,4 g KH je 100 ml, 44 % BCAA) --- */
 const HEPA_RE = /leberzirrhose|leberversagen|leberinsuffizienz|hepatische enzephalopathie|\bACLF\b|child[- ]?(pugh[- ]?)?[BC]\b/i;
@@ -14672,7 +14789,7 @@ function burnDemoState() {
       p = addTo(p, "abdomen", [E(hAgo(3), "Kost: Vollkost", { imc: "kost" })]);
       p = { ...p, verlegung: { ziel: "Normalstation Plastische Chirurgie", datum: ymdAgo(-1), st: { faehig: hAgo(1), bett: hAgo(0.5) } } };
     }
-    if (p.zimmer === 6 || p.zimmer === 7) p = { ...p, imc: true };
+    if (p.zimmer === 6) p = { ...p, blatt: true, pblatt: { w: { vig: { v: "wach, orientiert", t: hAgo(1) }, ana: { v: "Hydromorphon, Metamizol", t: hAgo(1) }, mod: { v: "Raumluft", t: hAgo(1) }, hb: { v: "9,1", t: hAgo(1), alt: { v: "9,8", t: hAgo(25) } } }, txt: { problem: "Lappenperfusion", ziel: "Mobilisation, Verlegung", next: "Verbandswechsel in Narkose" }, todo: ["Labor"], ueb: ["Verlegung geplant"] } };
     if (p.zimmer <= 3) p = { ...p, major: true };
     if (p.zimmer === 3) p = { ...p, procedere: [{ id: uid(), t: hAgo(2), text: "Weaning fortführen, Ziel Dekanülierung" }, { id: uid(), t: hAgo(2), text: "Restdefekte Gesäß: OP-Termin mit Plastischer Chirurgie abstimmen" }], besond: [{ id: uid(), t: hAgo(30), text: "Tochter ist Betreuerin — täglicher Rückruf" }] };
     if (p.zimmer === 5) p = { ...p, procedere: [{ id: uid(), t: hAgo(3), text: "Nekrektomie Arme, ab 0 Uhr nüchtern" }], besond: [{ id: uid(), t: hAgo(20), text: "Gesicht/Hals: Atemweg beobachten (Heiserkeit, Stridor)" }] };
@@ -14683,8 +14800,8 @@ function burnDemoState() {
 }
 
 /* ===== 3.23.0: Alltag-Spinoff (ALLTAG = true im Ordner /tablet/) ===== */
-const isMinor = (p) => !p.shorti && (ALLTAG ? !p.major : !!p.imc);
-const modeTag = (p) => p.shorti ? "Shorti" : ALLTAG ? p.major ? "ITS" : "" : p.imc ? "IMC" : "";
+const isMinor = (p) => ALLTAG && !p.shorti && !p.blatt && !p.major;
+const modeTag = (p) => p.shorti ? "Shorti" : p.blatt ? "Blatt" : ALLTAG && p.major ? "ITS" : "";
 function ModeBadge({ p }) {
   const t = modeTag(p);
   return t ? rce("span", { className: "imctag" + (ALLTAG ? " its" : "") }, t) : null;
@@ -15024,7 +15141,7 @@ function ExtraLegende0({ mine }) {
   const minor = mine.some(isMinor);
   const rest = mine.some((q) => isMinor(q) && itsRestInfo(q, null).length > 0);
   const restL = rest && rce("div", { className: "pfoot legend" }, ITS_REST_LEGENDE);
-  if (!ALLTAG) return minor ? rce(React.Fragment, null, React.createElement("div", { className: "pfoot legend" }, IMC_DRUCK_LEGENDE), restL) : null;
+  if (!ALLTAG) return null;
   return rce(React.Fragment, null, rce("div", { className: "pfoot legend" }, KURS_LEGENDE), minor && rce("div", { className: "pfoot legend" }, MINOR_LEGENDE), restL);
 }
 /* --- Einfache Maske (alle Patienten, bis „→ Intensivpatient“) --- */
@@ -15034,7 +15151,7 @@ function SimplePatient({ p, pats, onOpenPat, shiftStart, onBack, onEdit, onUpdat
   const ss = shiftStart, pod = imcPod(p), why = majorWhy(p);
   const meta = [itsTag(p) ? `Tag ${itsTag(p)}` : "", pod ? `POD ${pod.d}` : "", hasBurn(p) ? burnTagText(p) + (burnVk(p) != null ? ` · VKOF ${fmtN(burnVk(p))} %` : "") : "", p.info || "", patGewicht(p) ? patGewicht(p) + " kg" : "", veKurz(p).length ? "VE: " + veKurz(p).join(", ") : ""].filter(Boolean).join(" · ");
   const toMajor = () => onUpdate((x) => ({ ...x, major: true }));
-  return rce(PatCtx.Provider, { value: { p, ss, onUpdate } }, rce("div", { className: "tv" }, rce(TvRail, { pats, cur: p.id, onOpen: onOpenPat, onBack }), rce("div", { className: "tvmain" }, rce("div", { className: "imcview simpleview" }, rce("div", { className: "slimhead imchead" }, rce("button", { type: "button", className: "iconbtn", onClick: onBack, "aria-label": "Zurück" }, "‹"), rce("span", { className: "bedtag" }, bedLabel(p)), rce("h1", null, p.name || "ohne Namen"), rce(VAKBadge, { p }), rce(CicaBadge, { p }), rce("span", { className: "grow" }), rce("button", { type: "button", className: "btn sm itsbtn", onClick: toMajor, title: "nur dieser Patient: ausführliche Intensiv-Maske mit allen Reitern" }, "→ Intensivpatient"), rce(ShortiBtn, { onUpdate, cls: "sm" }), rce("button", { type: "button", className: "btn sm ghost", onClick: onEdit }, "Stammdaten"), onBrief && rce("button", { type: "button", className: "btn sm blue", onClick: onBrief }, "Arztbrief")), rce("div", { className: "slimmeta" }, meta), rce("div", { className: "diag-row" }, rce("span", { className: "lb", style: { paddingTop: 12 } }, "Diagnose"), rce(DiagInput, { value: p.diagnose || "", onChange: (val) => onUpdate((x) => ({ ...x, diagnose: val })) })), rce(QuickVerlauf, { p, onUpdate }), rce(SchockKarte, { p, ss: shiftStart, onUpdate }), why.length > 0 && rce("div", { className: "majorhint" }, rce(Ico, { k: "warn" }), rce("span", null, "Intensivpflichtig? ", rce("b", null, why.join(" · ")), " — mit der ausführlichen Maske führen."), rce("button", { type: "button", className: "btn sm itsbtn", onClick: toMajor }, "→ Intensivpatient")), c48InWindow(p) && rce("div", { className: "row", style: { gap: 8, margin: "4px 0" } }, rce("button", { type: "button", className: "btn sm", onClick: onC48 }, rce(Ico, { k: "check48" }), " Checkliste 48 h")), rce(SchichtProcCard, { p, onUpdate }), rce("div", { className: "imc-grid" }, rce("div", { className: "imc-col" }, rce(FoldOpenCtx.Provider, { value: true }, rce(LappenPanel, { p, onUpdate })), rce(SimpleCheck, { p, onUpdate }), rce(SlimTodo2, { p, onUpdate }), rce(SlimUeb, { p, onUpdate }), rce(SimpleMeds, { p, onUpdate })), rce("div", { className: "imc-col" }, rce("section", { className: "tvcard imc-labs" }, rce("div", { className: "tvcard-h" }, rce("h2", null, rce(Ico, { k: "labor" }), " Labor"), React.createElement(Info, { t: "Wert eintragen, Enter" })), rce("div", { className: "sllabs" }, IMC_LABS.map((n) => rce(SlimLabTile, { key: n, p, n, onUpdate })))), rce(SimpleInfekt, { p, onUpdate, shiftStart, infektioUrl, onWord }), rce(KonsCard, { p, onUpdate, compact: true }), rce("section", { className: "tvcard kursscreen-c" }, rce("div", { className: "tvcard-h" }, rce("h2", null, rce(Ico, { k: "verlauf" }), " Gesamte Geschichte"), React.createElement(Info, { t: "so steht es auf jedem Druck" })), rce(KursDruck, { p, cls: "kursscreen" })), rce(ImcVerlegung, { p, onUpdate, onBrief })))), rce(ItsDaten, { p, onUpdate, shiftStart, infektioUrl, onWord }), rce(WisSop, { p, onWord }))));
+  return rce(PatCtx.Provider, { value: { p, ss, onUpdate } }, rce("div", { className: "tv" }, rce(TvRail, { pats, cur: p.id, onOpen: onOpenPat, onBack }), rce("div", { className: "tvmain" }, rce("div", { className: "imcview simpleview" }, rce("div", { className: "slimhead imchead" }, rce("button", { type: "button", className: "iconbtn", onClick: onBack, "aria-label": "Zurück" }, "‹"), rce("span", { className: "bedtag" }, bedLabel(p)), rce("h1", null, p.name || "ohne Namen"), rce(VAKBadge, { p }), rce(CicaBadge, { p }), rce("span", { className: "grow" }), rce("button", { type: "button", className: "btn sm itsbtn", onClick: toMajor, title: "nur dieser Patient: ausführliche Intensiv-Maske mit allen Reitern" }, "→ Intensivpatient"), rce(BlattBtn, { onUpdate, cls: "sm" }), rce(ShortiBtn, { onUpdate, cls: "sm" }), rce("button", { type: "button", className: "btn sm ghost", onClick: onEdit }, "Stammdaten"), onBrief && rce("button", { type: "button", className: "btn sm blue", onClick: onBrief }, "Arztbrief")), rce("div", { className: "slimmeta" }, meta), rce("div", { className: "diag-row" }, rce("span", { className: "lb", style: { paddingTop: 12 } }, "Diagnose"), rce(DiagInput, { value: p.diagnose || "", onChange: (val) => onUpdate((x) => ({ ...x, diagnose: val })) })), rce(QuickVerlauf, { p, onUpdate }), rce(PbRest, { p, ss }), rce(SchockKarte, { p, ss: shiftStart, onUpdate }), why.length > 0 && rce("div", { className: "majorhint" }, rce(Ico, { k: "warn" }), rce("span", null, "Intensivpflichtig? ", rce("b", null, why.join(" · ")), " — mit der ausführlichen Maske führen."), rce("button", { type: "button", className: "btn sm itsbtn", onClick: toMajor }, "→ Intensivpatient")), c48InWindow(p) && rce("div", { className: "row", style: { gap: 8, margin: "4px 0" } }, rce("button", { type: "button", className: "btn sm", onClick: onC48 }, rce(Ico, { k: "check48" }), " Checkliste 48 h")), rce(SchichtProcCard, { p, onUpdate }), rce("div", { className: "imc-grid" }, rce("div", { className: "imc-col" }, rce(FoldOpenCtx.Provider, { value: true }, rce(LappenPanel, { p, onUpdate })), rce(SimpleCheck, { p, onUpdate }), rce(SlimTodo2, { p, onUpdate }), rce(SlimUeb, { p, onUpdate }), rce(SimpleMeds, { p, onUpdate })), rce("div", { className: "imc-col" }, rce("section", { className: "tvcard imc-labs" }, rce("div", { className: "tvcard-h" }, rce("h2", null, rce(Ico, { k: "labor" }), " Labor"), React.createElement(Info, { t: "Wert eintragen, Enter" })), rce("div", { className: "sllabs" }, IMC_LABS.map((n) => rce(SlimLabTile, { key: n, p, n, onUpdate })))), rce(SimpleInfekt, { p, onUpdate, shiftStart, infektioUrl, onWord }), rce(KonsCard, { p, onUpdate, compact: true }), rce("section", { className: "tvcard kursscreen-c" }, rce("div", { className: "tvcard-h" }, rce("h2", null, rce(Ico, { k: "verlauf" }), " Gesamte Geschichte"), React.createElement(Info, { t: "so steht es auf jedem Druck" })), rce(KursDruck, { p, cls: "kursscreen" })), rce(ImcVerlegung, { p, onUpdate, onBrief })))), rce(ItsDaten, { p, onUpdate, shiftStart, infektioUrl, onWord }), rce(WisSop, { p, onWord }))));
 }
 /* --- Ansicht im Aufnahme-/Stammdaten-Dialog --- */
 function AnsichtSeg({ p, set, isNew }) {
@@ -15042,13 +15159,16 @@ function AnsichtSeg({ p, set, isNew }) {
     if (ALLTAG && isNew && p.stdAna === undefined) set("stdAna", true);
   }, []);
   const sh = !!p.shorti;
+  const bl = !!p.blatt && !sh;
   const pick = (k, v) => {
     set("shorti", false);
-    set(k, v);
+    set("blatt", false);
+    if (k) set(k, v);
   };
-  const shB = rce("button", { type: "button", className: sh ? "on" : "", onClick: () => set("shorti", true), title: "Kurzmaske für kurze Einsätze: Verlauf, aktueller Stand, Infektio, Labor 24 h, To-Dos — alle übrigen Daten bleiben erhalten" }, "Shorti");
-  if (!ALLTAG) return rce("div", { className: "field" }, rce("label", null, "Ansicht"), rce("div", { className: "seg" }, rce("button", { type: "button", className: !p.imc && !sh ? "on" : "", onClick: () => pick("imc", false) }, "ITS"), rce("button", { type: "button", className: p.imc && !sh ? "on" : "", onClick: () => pick("imc", true), title: "Post-OP, Lappen, wenig Intensivtherapie" }, "IMC"), shB));
-  return rce("div", { className: "field" }, rce("label", null, "Maske"), rce("div", { className: "seg" }, rce("button", { type: "button", className: !p.major && !sh ? "on" : "", onClick: () => pick("major", false) }, "einfach"), rce("button", { type: "button", className: p.major && !sh ? "on" : "", onClick: () => pick("major", true), title: "ausführliche Intensiv-Maske" }, "Intensiv"), shB), isNew && !p.major && !sh && rce("label", { className: "stdana-opt" }, rce("input", { type: "checkbox", checked: p.stdAna !== false, onChange: (e) => set("stdAna", e.target.checked) }), " Standard-Analgesie ansetzen (Hydromorphon p.o. + Metamizol)"));
+  const blB = rce("button", { type: "button", className: bl ? "on" : "", onClick: () => pick("blatt", true), title: "Eingabemaske zum Patientenblatt A4 — alle übrigen Daten bleiben erhalten" }, "Blatt");
+  const shB = rce("button", { type: "button", className: sh ? "on" : "", onClick: () => pick("shorti", true), title: "Kurzmaske für kurze Einsätze: Verlauf, aktueller Stand, Infektio, Labor 24 h, To-Dos — alle übrigen Daten bleiben erhalten" }, "Shorti");
+  if (!ALLTAG) return rce("div", { className: "field" }, rce("label", null, "Ansicht"), rce("div", { className: "seg" }, rce("button", { type: "button", className: !bl && !sh ? "on" : "", onClick: () => pick() }, "ITS"), blB, shB));
+  return rce("div", { className: "field" }, rce("label", null, "Maske"), rce("div", { className: "seg" }, rce("button", { type: "button", className: !p.major && !sh && !bl ? "on" : "", onClick: () => pick("major", false) }, "einfach"), rce("button", { type: "button", className: p.major && !sh && !bl ? "on" : "", onClick: () => pick("major", true), title: "ausführliche Intensiv-Maske" }, "Intensiv"), blB, shB), isNew && !p.major && !sh && !bl && rce("label", { className: "stdana-opt" }, rce("input", { type: "checkbox", checked: p.stdAna !== false, onChange: (e) => set("stdAna", e.target.checked) }), " Standard-Analgesie ansetzen (Hydromorphon p.o. + Metamizol)"));
 }
 /* --- Schichtstart: Notizen mit Zuordnung nach Schlagworten --- */
 const SHN_CAT = [["neuro", "Neuro"], ["pulmo", "Pulmo"], ["kreislauf", "Kreislauf"], ["niere", "Niere"], ["abdomen", "Abdomen"], ["infekt", "Infekt"], ["wunde", "Wunde"], ["haem", "Blut/Gerinnung"], ["verlauf", "Ereignis/Verlauf"], ["todo", "To-Do"], ["proc", "Procedere"], ["orga", "Orga"], ["besond", "Besonderheit"]];
@@ -15250,11 +15370,6 @@ function ItsRestDruck({ p, ss }) {
   return R.length ? rce("div", { className: "pitsrest" }, R) : null;
 }
 /* IMC-Druck (Original): Beatmung und Infektio mit Erregern als Verlauf, neuestes fett */
-function ImcKursInf({ p }) {
-  const ik = infKurs(p);
-  const nur = [ventKurs(p).length ? "vent" : "", ik.foki.length || ik.err.length || ik.ab.length ? "infekt" : ""].filter(Boolean);
-  return nur.length ? rce(KursDruck, { p, nur }) : null;
-}
 function ImcInfMini({ p }) {
   const inf = infektOf(p), ab = inf.therapie.filter((t) => !t.ende);
   const err = inf.erreger.map((e) => erregerName(e) + (e.resistenz && e.resistenz !== "sensibel" && erregerName(e).indexOf(e.resistenz) < 0 ? " " + e.resistenz : ""));
@@ -15954,8 +16069,8 @@ const isShorti = (p) => !!(p && p.shorti);
 const SH0 = { problem: "", ziel: "", wunde: "", verlauf: "", weanPlan: "", weanAn: false };
 const shOf = (p) => ({ ...SH0, ...p && p.sh || {} });
 const shPatch = (x, o) => ({ ...x, sh: { ...x.sh || {}, ...o } });
-const toShorti = (x) => ({ ...x, shorti: true });
-const fromShorti = (x, ziel) => ALLTAG ? { ...x, shorti: false, major: ziel === "its" } : { ...x, shorti: false, imc: ziel === "imc" };
+const toShorti = (x) => ({ ...x, shorti: true, blatt: false });
+const fromShorti = (x, ziel) => ALLTAG ? { ...x, shorti: false, major: ziel === "its" } : { ...x, shorti: false };
 const SH_H = 24 * H;
 const shOhneTodoFlag = (p) => ({ ...p, todos: (p.todos || []).map((t) => t.ueb ? { ...t, ueb: false } : t) });
 function sh24(p, n) {
@@ -16337,7 +16452,7 @@ function ShortiPatient({ p, pats, onOpenPat, shiftStart, onBack, onEdit, onUpdat
   const ss = shiftStart, pod = imcPod(p);
   const meta = [itsTag(p) ? `Tag ${itsTag(p)}` : "", pod ? `POD ${pod.d}` : "", hasBurn(p) ? burnTagText(p) + (burnVk(p) != null ? ` · VKOF ${fmtN(burnVk(p))} %` : "") : "", p.info || "", patGewicht(p) ? patGewicht(p) + " kg" : "", veKurz(p).length ? "VE: " + veKurz(p).join(", ") : ""].filter(Boolean).join(" · ");
   const sw = (z) => onUpdate((x) => fromShorti(x, z));
-  return rce(PatCtx.Provider, { value: { p, ss, onUpdate } }, rce("div", { className: "tv" }, rce(TvRail, { pats, cur: p.id, onOpen: onOpenPat, onBack }), rce("div", { className: "tvmain" }, rce("div", { className: "imcview shview", key: p.id }, rce("div", { className: "slimhead imchead" }, rce("button", { type: "button", className: "iconbtn", onClick: onBack, "aria-label": "Zurück" }, "‹"), rce("span", { className: "bedtag" }, bedLabel(p)), rce("h1", null, p.name || "ohne Namen"), rce("span", { className: "shbadge" }, "Shorti"), rce(VAKBadge, { p }), rce(CicaBadge, { p }), rce("span", { className: "grow" }), ALLTAG ? rce(React.Fragment, null, rce("button", { type: "button", className: "btn sm ghost", onClick: () => sw("simple"), title: "nur dieser Patient: einfache Maske" }, "→ einfache Maske"), rce("button", { type: "button", className: "btn sm itsbtn", onClick: () => sw("its"), title: "nur dieser Patient: ausführliche Intensiv-Maske" }, "→ Intensivpatient")) : rce(React.Fragment, null, rce("button", { type: "button", className: "btn sm imcbtn", onClick: () => sw("its"), title: "nur dieser Patient: ITS-Ansicht mit allen Reitern" }, "→ ITS"), rce("button", { type: "button", className: "btn sm ghost", onClick: () => sw("imc"), title: "nur dieser Patient: IMC-Ansicht" }, "→ IMC")), rce("button", { type: "button", className: "btn sm ghost", onClick: onEdit }, "Stammdaten"), onBrief && rce("button", { type: "button", className: "btn sm blue", onClick: onBrief }, "Arztbrief")), rce("div", { className: "slimmeta" }, meta, rce("span", { className: "tag sh-note" }, " · Kurzmaske — alle Daten der ausführlichen Ansicht bleiben erhalten")), rce("div", { className: "diag-row" }, rce("span", { className: "lb", style: { paddingTop: 12 } }, "Diagnose"), rce(DiagInput, { value: p.diagnose || "", onChange: (val) => onUpdate((x) => ({ ...x, diagnose: val })) })), rce("div", { className: "sh-grid" }, rce("div", { className: "imc-col" }, rce(FoldOpenCtx.Provider, { value: true }, rce(LappenPanel, { p, onUpdate })), rce(ShStand, { p, onUpdate }), rce(ShVerlauf, { p, onUpdate }), rce(ShIts, { p, onUpdate }), rce(ShInterv, { p, onUpdate }), rce(KonsCard, { p, onUpdate, compact: true }), rce(SlimUeb, { p: shOhneTodoFlag(p), onUpdate })), rce("div", { className: "imc-col" }, rce(ShKreislauf, { p, onUpdate }), rce(ShInfekt, { p, onUpdate, ss, infektioUrl, onWord }), rce(ShLabs, { p, onUpdate }))), rce(ShTodos, { p, onUpdate, ss }), rce(WisSop, { p, onWord })))));
+  return rce(PatCtx.Provider, { value: { p, ss, onUpdate } }, rce("div", { className: "tv" }, rce(TvRail, { pats, cur: p.id, onOpen: onOpenPat, onBack }), rce("div", { className: "tvmain" }, rce("div", { className: "imcview shview", key: p.id }, rce("div", { className: "slimhead imchead" }, rce("button", { type: "button", className: "iconbtn", onClick: onBack, "aria-label": "Zurück" }, "‹"), rce("span", { className: "bedtag" }, bedLabel(p)), rce("h1", null, p.name || "ohne Namen"), rce("span", { className: "shbadge" }, "Shorti"), rce(VAKBadge, { p }), rce(CicaBadge, { p }), rce("span", { className: "grow" }), ALLTAG ? rce(React.Fragment, null, rce("button", { type: "button", className: "btn sm ghost", onClick: () => sw("simple"), title: "nur dieser Patient: einfache Maske" }, "→ einfache Maske"), rce("button", { type: "button", className: "btn sm itsbtn", onClick: () => sw("its"), title: "nur dieser Patient: ausführliche Intensiv-Maske" }, "→ Intensivpatient")) : rce(React.Fragment, null, rce("button", { type: "button", className: "btn sm imcbtn", onClick: () => sw("its"), title: "nur dieser Patient: ITS-Ansicht mit allen Reitern" }, "→ ITS")), rce(BlattBtn, { onUpdate, cls: "sm" }), rce("button", { type: "button", className: "btn sm ghost", onClick: onEdit }, "Stammdaten"), onBrief && rce("button", { type: "button", className: "btn sm blue", onClick: onBrief }, "Arztbrief")), rce("div", { className: "slimmeta" }, meta, rce("span", { className: "tag sh-note" }, " · Kurzmaske — alle Daten der ausführlichen Ansicht bleiben erhalten")), rce("div", { className: "diag-row" }, rce("span", { className: "lb", style: { paddingTop: 12 } }, "Diagnose"), rce(DiagInput, { value: p.diagnose || "", onChange: (val) => onUpdate((x) => ({ ...x, diagnose: val })) })), rce("div", { className: "sh-grid" }, rce("div", { className: "imc-col" }, rce(FoldOpenCtx.Provider, { value: true }, rce(LappenPanel, { p, onUpdate })), rce(PbRest, { p, ss }), rce(ShStand, { p, onUpdate }), rce(ShVerlauf, { p, onUpdate }), rce(ShIts, { p, onUpdate }), rce(ShInterv, { p, onUpdate }), rce(KonsCard, { p, onUpdate, compact: true }), rce(SlimUeb, { p: shOhneTodoFlag(p), onUpdate })), rce("div", { className: "imc-col" }, rce(ShKreislauf, { p, onUpdate }), rce(ShInfekt, { p, onUpdate, ss, infektioUrl, onWord }), rce(ShLabs, { p, onUpdate }))), rce(ShTodos, { p, onUpdate, ss }), rce(WisSop, { p, onWord })))));
 }
 /* --- Zimmerplan: Karten der Shorti-Patienten --- */
 function ShortiCards({ pats, onOpen, onUpd, ss }) {
@@ -16510,6 +16625,595 @@ function LappenBeendet({ p, onUpdate }) {
     delete l.ende;
     return { ...x, lappen: l };
   }) }, "wieder aufnehmen"));
+}
+
+/* ===== 3.29.0: Patientenblatt — eine DIN-A4-Seite je Patient zum Ausfüllen =====
+   Automatisch übernommen werden nur Name, Alter, Diagnose, VE sowie Keim und AB aus der Infektio-Karte.
+   Alles andere bleibt leer und lässt sich per Kontextmenü (Antippen/Rechtsklick) oder frei vorbelegen.
+   Speicherort: p.pblatt = { w:{key:{t,v,tr,d}}, txt:{key:text}, todo:[], ueb:[], aus:[key], plus:[{b,k,l}], hide:[id] } */
+const PB_KEY = "burnicu_pblatt";
+const pbCfgLeer = () => ({ aus: [], plus: [] });
+let PB_CFG = (() => {
+  try {
+    return { ...pbCfgLeer(), ...JSON.parse(localStorage.getItem(PB_KEY) || "{}") };
+  } catch (e) {
+    return pbCfgLeer();
+  }
+})();
+const pbFire = () => window.dispatchEvent(new Event("burnicu-pblatt"));
+function pbCfgSet(c) {
+  PB_CFG = c;
+  try {
+    localStorage.setItem(PB_KEY, JSON.stringify(c));
+  } catch (e) {
+  }
+  pbFire();
+}
+const pbOpt = { ohne: {}, leer: 0 };
+const PB_LEER = {};
+/* Parameter: l Beschriftung, u Einheit, c Auswahl, m Mehrfachauswahl, w Breite (mm), auto = Übernahme aus Infektio */
+const PB_PAR = {
+  vig: { l: "Vigilanz", m: 1, w: 50, c: ["wach, orientiert", "verlangsamt", "somnolent", "soporös", "komatös", "sediert", "agitiert", "delirant"] },
+  sed: { l: "Sedierung", m: 1, w: 50, c: ["keine", "Propofol", "Dexmedetomidin", "Midazolam", "Lormetazepam", "Clonidin", "Esketamin", "volatil", "ausschleichend"] },
+  ana: { l: "Analgesie", m: 1, w: 50, c: ["keine", "Hydromorphon", "Metamizol", "Sufentanil", "Remifentanil", "Piritramid", "Esketamin", "Paracetamol", "PCA", "Regionalverfahren"] },
+  rass: { l: "RASS", c: ["+2", "+1", "0", "−1", "−2", "−3", "−4", "−5"] },
+  cam: { l: "CAM-ICU", c: ["negativ", "positiv", "nicht beurteilbar"] },
+  nas: { l: "Schmerz (NAS/BPS)", w: 42, c: ["NAS 0–3", "NAS 4–6", "NAS 7–10", "BPS 3–5", "BPS > 5"] },
+  gcs: { l: "GCS", c: ["15", "14", "13", "10–12", "< 9"] },
+  pup: { l: "Pupillen", c: ["isokor, prompt", "eng", "weit", "träge", "anisokor"] },
+  mod: { l: "Modus", w: 44, c: ["BIPAP", "CPAP/ASB", "NIV", "HFNC", "O2-Brille", "O2-Maske", "Raumluft", "feuchte Nase"] },
+  peep: { l: "PEEP", u: "cmH2O", c: ["5", "6", "8", "10", "12", "14", "16"] },
+  du: { l: "DU", u: "cmH2O", c: ["5", "8", "10", "12", "15", "18"] },
+  pf: { l: "P/F", c: ["> 300", "200–300", "100–200", "< 100"] },
+  fio: { l: "FiO2", c: ["0,21", "0,3", "0,4", "0,5", "0,6", "0,8", "1,0"] },
+  pinsp: { l: "Pinsp", u: "cmH2O", c: ["15", "18", "20", "24", "28"] },
+  dp: { l: "ΔP", u: "cmH2O", c: ["10", "12", "14", "> 15"] },
+  vt: { l: "Vt", u: "ml", c: [] },
+  weg: { l: "Atemweg (Tag)", w: 36, c: ["nativ", "Tubus", "Trachealkanüle"] },
+  wean: { l: "Weaning-Stufe", w: 36, c: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"] },
+  sek: { l: "Sekret", m: 1, c: ["wenig", "mäßig", "viel", "zäh", "putride", "blutig", "Ruß"] },
+  pco2: { l: "paCO2", u: "mmHg", c: ["35–45", "46–55", "> 55"] },
+  nor: { l: "Noradrenalin", w: 35, u: "µg/kg/min", c: ["aus", "0,05", "0,1", "0,15", "0,2", "0,3", "0,4", "0,5"] },
+  vaso: { l: "Vasopressin", w: 32, u: "IE/h", c: ["aus", "0,6", "1,2", "1,8"] },
+  dobu: { l: "Dobutamin", w: 31, u: "µg/kg/min", c: ["aus", "2,5", "5", "7,5", "10"] },
+  rhy: { l: "Rhythmus", c: ["SR", "Sinustachykardie", "VHF normofrequent", "VHF tachykard", "Bradykardie", "Schrittmacher", "VES"] },
+  lak: { l: "Laktat", w: 26, u: "mmol/l", c: ["< 2"] },
+  hb: { l: "Hb", w: 24, u: "g/dl", c: [] },
+  adr: { l: "Adrenalin", u: "µg/kg/min", c: ["aus", "0,05", "0,1", "0,2"] },
+  hf: { l: "HF", u: "/min", c: [] },
+  mad: { l: "MAD", u: "mmHg", c: ["≥ 65"] },
+  picco: { l: "PiCCO (HI / ELWI)", w: 42, c: [] },
+  scvo: { l: "ScvO2", u: "%", c: [] },
+  ekg: { l: "EK (24 h)", c: ["0", "1", "2", "3", "4"] },
+  diu: { l: "Diurese", w: 32, c: ["anurisch", "spärlich", "mäßig", "gut", "polyurisch", "CiCa", "dialysepflichtig"] },
+  bil: { l: "Bilanz", u: "ml/24 h", c: ["negativ", "ausgeglichen", "positiv"] },
+  krea: { l: "Krea / HS", u: "mg/dl", c: [] },
+  bilz: { l: "Bilanzziel", w: 30, c: ["negativ", "ausgeglichen", "positiv", "−500 ml", "−1000 ml", "+500 ml"] },
+  bas: { l: "Basislaufrate", w: 36, u: "ml/h", c: [] },
+  diur: { l: "Diuretikum", w: 32, m: 1, c: ["Furosemid", "Torasemid", "Acetazolamid", "Spironolacton"] },
+  k: { l: "K+", u: "mmol/l", c: [] },
+  na: { l: "Na+", u: "mmol/l", c: [] },
+  ph: { l: "pH / BE", c: [] },
+  axa: { l: "Anti-Xa", w: 44, xa: 1, c: [] },
+  clex: { l: "Clexane", u: "mg", w: 30, c: ["40 0-0-1", "40 1-0-1", "60 1-0-1", "80 1-0-1", "pausiert"] },
+  thr: { l: "Thrombozyten", w: 34, c: [] },
+  ptt: { l: "pTT", u: "s", c: [] },
+  inr: { l: "Quick / INR", c: [] },
+  fib: { l: "Fibrinogen", c: [] },
+  hep: { l: "Heparin", u: "IE/h", c: ["aus"] },
+  tah: { l: "Weitere Antikoag.", m: 1, w: 42, c: ["ASS", "Clopidogrel", "DOAK pausiert", "Argatroban"] },
+  keim: { l: "Keim", auto: "keim", w: 108, c: ["ausstehend", "steril", "MSSA", "MRSA", "P. aeruginosa", "Acinetobacter", "E. coli", "Klebsiella", "Candida"], m: 1 },
+  ab: { l: "AB", auto: "ab", w: 108, c: ["keine", "Eskalation", "Deeskalation", "Stopp geplant"], m: 1 },
+  temp: { l: "°C", c: ["afebril", "38,0–38,5", "> 38,5", "hypotherm"] },
+  leu: { l: "Leukos", c: [] },
+  crp: { l: "CRP", c: [] },
+  pct: { l: "PCT", c: [] },
+  fok: { l: "Fokus", m: 1, w: 40, c: ["Wunde", "Pneumonie", "Katheter", "Harnwege", "Abdomen", "unklar"] },
+  kult: { l: "Kulturen", m: 1, w: 40, c: ["BK abgenommen", "Trachealsekret", "Urin", "Wundabstrich", "ausstehend"] },
+  spieg: { l: "AB-Spiegel", c: ["ausstehend", "im Ziel", "zu niedrig", "zu hoch"] },
+  ern: { l: "Ernährung", m: 1, w: 44, c: ["oral", "enteral", "parenteral", "Zottenpflege", "nüchtern", "Kostaufbau"] },
+  refl: { l: "Reflux", c: ["keiner", "wenig", "viel"] },
+  stuhl: { l: "Stuhlgang", c: ["ja", "nein", "Diarrhö"] },
+  bz: { l: "BZ / Insulin", c: [] },
+  leb: { l: "Bili / Leberwerte", w: 38, c: [] },
+  iap: { l: "IAP", u: "mmHg", c: ["< 12", "12–15", "16–20", "> 20"] },
+  wund: { l: "Wunden", m: 1, w: 50, c: ["reizlos", "trocken", "nässend", "belegt", "infiziert"] },
+  vw: { l: "Verbandswechsel", w: 42, c: ["heute", "morgen", "täglich", "alle 2 Tage"] },
+  lap: { l: "Lappen / Transplantat", w: 50, c: ["vital", "livide", "blass", "angewachsen", "Teilverlust"] },
+  drain: { l: "Drainagen", w: 32, c: [] },
+  zug: { l: "Zugänge (Tag)", w: 37, m: 1, c: ["ZVK", "Arterie", "PVK", "DK", "Dialysekatheter"] }
+};
+const PB_BOX = [
+  { k: "neuro", t: "Neuro", ico: "neuro", std: ["vig", "sed", "ana"], mehr: ["rass", "cam", "nas", "gcs", "pup"] },
+  { k: "pulmo", t: "Beatmung", ico: "pulmo", std: ["mod", "peep", "du", "pf"], mehr: ["fio", "pinsp", "dp", "vt", "weg", "wean", "sek", "pco2"] },
+  { k: "kreis", t: "Kreislauf", ico: "kreislauf", std: ["nor", "vaso", "dobu", "rhy", "lak", "hb"], mehr: ["adr", "hf", "mad", "picco", "scvo", "ekg"] },
+  { k: "niere", t: "Niere", ico: "niere", std: ["diu", "bil", "krea"], mehr: ["bilz", "bas", "diur", "k", "na", "ph"] },
+  { k: "ger", t: "Antikoagulation", ico: "antikoag", std: ["axa", "clex"], mehr: ["thr", "ptt", "inr", "fib", "hep", "tah"] },
+  { k: "infekt", t: "Infektio", ico: "infekt", std: ["keim", "ab", "temp", "leu", "crp"], mehr: ["pct", "fok", "kult", "spieg"] },
+  { k: "abd", t: "Abdomen & Ernährung", ico: "abdomen", std: [], mehr: ["ern", "refl", "stuhl", "bz", "leb", "iap"] },
+  { k: "wunde", t: "Wunde & Zugänge", ico: "wunde", std: [], mehr: ["wund", "vw", "lap", "drain", "zug"] }
+];
+const PB_ROWS = [["neuro"], ["pulmo"], ["kreis"], ["niere", "ger"], ["infekt"], ["abd"], ["wunde"]];
+const PB_BOXK = Object.fromEntries(PB_BOX.map((b) => [b.k, b]));
+/* Freitextfelder: z = je Auswahl eine neue Zeile */
+const PB_TXT = {
+  dx: { l: "Aufnahmediagnose", ph: "Ergänzung zur Diagnose", c: [] },
+  problem: { l: "Aktuelles Problem", c: ["Sepsis", "Schock", "respiratorische Insuffizienz", "Weaning", "Delir", "akutes Nierenversagen", "Blutung", "Wundinfektion", "Lappenperfusion", "Agitation", "Volumenüberladung"] },
+  ve: { l: "Relevante VE", ph: "weitere Vorerkrankung", c: [] },
+  verlauf: { l: "Verlauf bisher", z: 1, c: ["Aufnahme über Schockraum", "Zuverlegung", "Intubation", "Extubation", "Re-Intubation", "Reanimation", "Sepsis", "Delir", "akutes Nierenversagen", "Katecholamine beendet"] },
+  interv: { l: "Interventionen bisher", z: 1, c: ["Escharotomie", "Nekrektomie", "Spalthaut", "Lappenplastik", "Verbandswechsel in Narkose", "Tracheotomie", "Bronchoskopie", "CiCa", "ZVK-Anlage", "Osteosynthese"] },
+  ziel: { l: "Ziel aktuell", c: ["Extubation", "Weaning", "Katecholamine ausschleichen", "Negativbilanz", "ausgeglichene Bilanz", "Infektkontrolle", "Kostaufbau", "Mobilisation", "Delirbehandlung", "Verlegung"] },
+  next: { l: "Nächste Intervention", c: ["Nekrektomie", "Spalthaut", "Lappenplastik", "Verbandswechsel in Narkose", "Tracheotomie", "Bronchoskopie", "CT", "ZVK-Wechsel", "Extubation", "Dekanülierung"] }
+};
+const PB_LISTE = {
+  todo: { l: "To-dos Schicht", c: ["BGA", "Labor", "Anti-Xa abnehmen", "Röntgen-Thorax", "Blutkulturen", "Bronchoskopie", "Verbandswechsel", "ZVK-Wechsel", "Konsil", "Aufklärung", "Angehörigengespräch", "Mobilisation", "Verlegungsbrief"] },
+  ueb: { l: "Übergabe", c: ["Labor nachsehen", "Anti-Xa nachsehen", "Kulturen erfragen", "Bilanz beachten", "Weaning fortführen", "nüchtern ab 0 Uhr", "OP morgen", "Angehörige informieren", "Verlegung geplant"] }
+};
+const PB_TR = [["up", "↑", "gestiegen"], ["eq", "=", "gleich"], ["dn", "↓", "gefallen"]];
+const pbOf = (p) => p.pblatt || {};
+const pbSet = (x, fn) => ({ ...x, pblatt: fn({ ...x.pblatt || {} }) });
+const pbCfgPlus = (b) => PB_CFG.plus.filter((x) => x.b === b);
+const pbBase = (b) => [...PB_BOXK[b].std.filter((k) => PB_CFG.aus.indexOf(k) < 0), ...pbCfgPlus(b).map((x) => x.k)];
+function pbPars(p, b) {
+  const o = pbOf(p), base = pbBase(b), aus = o.aus || [];
+  return [...base.filter((k) => aus.indexOf(k) < 0), ...(o.plus || []).filter((x) => x.b === b && base.indexOf(x.k) < 0).map((x) => x.k)];
+}
+/* frei angelegte Parameter tragen ihre Beschriftung in der Liste (l) */
+const pbFrei = (p, k) => [...pbOf(p).plus || [], ...PB_CFG.plus].find((x) => x.k === k && x.l);
+const pbDef = (p, k) => PB_PAR[k] || { l: (pbFrei(p, k) || {}).l || k, c: [], w: 34 };
+const pbOhne = (a, k) => (a || []).filter((x) => (x && x.k !== void 0 ? x.k : x) !== k);
+function pbAddPar(x, b, k, l) {
+  return pbSet(x, (o) => {
+    const inBase = pbBase(b).indexOf(k) >= 0;
+    return { ...o, aus: pbOhne(o.aus, k), plus: inBase ? o.plus || [] : [...pbOhne(o.plus, k), l ? { b, k, l } : { b, k }] };
+  });
+}
+/* Entfernen behält den Wert, damit erneutes Hinzufügen nichts verliert */
+function pbRmPar(x, b, k) {
+  return pbSet(x, (o) => ({ ...o, plus: pbOhne(o.plus, k), aus: pbBase(b).indexOf(k) >= 0 ? [...pbOhne(o.aus, k), k] : o.aus || [] }));
+}
+function pbAddAlle(b, k, l) {
+  const std = PB_BOXK[b].std.indexOf(k) >= 0;
+  pbCfgSet({ aus: pbOhne(PB_CFG.aus, k), plus: std ? PB_CFG.plus : [...pbOhne(PB_CFG.plus, k), l ? { b, k, l } : { b, k }] });
+}
+function pbRmAlle(b, k) {
+  pbCfgSet({ aus: PB_BOXK[b].std.indexOf(k) >= 0 ? [...pbOhne(PB_CFG.aus, k), k] : PB_CFG.aus, plus: pbOhne(PB_CFG.plus, k) });
+}
+/* Messwerte gelten nur für die laufende Schicht: ältere werden nicht mehr gedruckt, das Feld ist wieder leer */
+const pbGrenze = (ss) => Math.max(ss ? tMs(ss) : 0, Date.now() - 16 * H);
+function pbVal(p, k, ss) {
+  const x = (pbOf(p).w || {})[k];
+  return x && x.t && tMs(x.t) >= pbGrenze(ss) ? x : {};
+}
+/* letzter Wert aus einer früheren Schicht — nur als Hinweis in der Maske und für den Verlaufspfeil */
+function pbAlt(p, k, ss) {
+  const x = (pbOf(p).w || {})[k];
+  if (!x) return null;
+  if (x.t && tMs(x.t) >= pbGrenze(ss)) return x.alt || null;
+  return x.v ? { v: x.v, t: x.t } : x.alt || null;
+}
+function pbPut(x, k, patch, ss) {
+  const alt = pbAlt(x, k, ss), n = { ...pbVal(x, k, ss), ...patch, t: nowISO() };
+  if (alt) n.alt = alt;
+  return pbSet(x, (o) => ({ ...o, w: { ...o.w || {}, [k]: n } }));
+}
+const pbZahl = (v) => /^\s*[−+-]?\d+(?:[.,]\d+)?\s*$/.test(String(v || "")) ? Number(String(v).trim().replace("−", "-").replace(",", ".")) : null;
+/* gewählter Pfeil, sonst automatisch gegen den Wert der vorigen Schicht (nur bei reinen Zahlen) */
+function pbTrend(p, k, ss) {
+  const x = pbVal(p, k, ss);
+  if (x.tr != null) return x.tr;
+  const a = pbZahl(x.v), b = pbZahl((pbAlt(p, k, ss) || {}).v);
+  return a == null || b == null ? "" : a > b ? "up" : a < b ? "dn" : "eq";
+}
+const pbLeer = { v: "", d: "", tr: null };
+/* „=“ bei leerem Feld übernimmt den letzten Wert unverändert */
+const pbPfeil = (upd, k, ss) => (t) => upd((x) => {
+  const v = pbVal(x, k, ss), alt = pbAlt(x, k, ss);
+  if (t === "eq" && !v.v && alt) return pbPut(x, k, { v: alt.v, tr: "eq" }, ss);
+  return pbPut(x, k, { tr: pbTrend(x, k, ss) === t ? "" : t }, ss);
+});
+const pbWahl = (upd, k, ss) => (t) => upd((x) => {
+  const d = pbDef(x, k), cur = String(pbVal(x, k, ss).v || "");
+  if (!d.m) return pbPut(x, k, { v: cur === t ? "" : t }, ss);
+  return pbPut(x, k, { v: pbHat(cur, t) ? pbWeg(cur, t) : cur ? cur + ", " + t : t }, ss);
+});
+const pbTxtSet = (upd, k) => (t) => upd((q) => pbSet(q, (o) => ({ ...o, txt: { ...o.txt || {}, [k]: t } })));
+const pbTxtWahl = (upd, k) => (t) => upd((q) => {
+  const v = (pbOf(q).txt || {})[k] || "", sep = PB_TXT[k].z ? "\n" : ", ";
+  return pbSet(q, (o) => ({ ...o, txt: { ...o.txt || {}, [k]: pbHat(v, t) ? pbWeg(v, t) : v ? v.replace(/[\s,]+$/, "") + sep + t : t } }));
+});
+const pbListe = (upd, k) => (fn) => upd((q) => pbSet(q, (o) => ({ ...o, [k]: fn(o[k] || []) })));
+function pbAuto(p, art) {
+  if (p.leer) return [];
+  if (art === "ve") return [...hasVAK(p) ? [{ id: "ve:VAK", t: "VAK", b: true }] : [], ...veKurz(p).map((v) => ({ id: "ve:" + v, t: v }))];
+  const inf = infektOf(p);
+  if (art === "ab") return inf.therapie.filter((t) => !t.ende).map((t) => {
+    const e = ifkPlanEnde(t);
+    return { id: "ab:" + (t.id || t.name), t: t.name, b: true, z: [abTag(t) ? "Tag " + abTag(t) : "", t.start ? "seit " + crsD(t.start) : "", e ? "bis " + e.split(" (")[0].replace(/^(\d{1,2}\.\d{1,2}\.)\d{4}$/, "$1") : ""].filter(Boolean).join(", ") };
+  });
+  return ifkErrGruppen(inf.erreger).map((g) => {
+    const res = nwRes(g);
+    return { id: "er:" + g.key, t: g.name + (res.length ? " " + res.join("/") : ""), b: true, z: g.items.map(({ e }) => [nwText(e, true), ifkKolon(e) ? "Kolonisation" : ""].filter(Boolean).join(", ")).filter(Boolean).join("; ") };
+  });
+}
+const pbSicht = (p, art) => pbAuto(p, art).filter((x) => (pbOf(p).hide || []).indexOf(x.id) < 0);
+const pbHatWerte = (p) => {
+  const o = pbOf(p);
+  return Object.values(o.w || {}).some((x) => x && (x.v || x.tr || x.d)) || Object.values(o.txt || {}).some(Boolean) || (o.todo || []).length > 0 || (o.ueb || []).length > 0;
+};
+const pbHatParam = (p) => {
+  const o = pbOf(p);
+  return (o.aus || []).length > 0 || (o.plus || []).length > 0 || (o.hide || []).length > 0;
+};
+/* Abkürzungen: gedruckt wird nur, was auf dem jeweiligen Blatt vorkommt */
+const PB_ABK = [["AB", "Antibiotika/Antiinfektiva"], ["ACVB", "aortokoronarer Venenbypass"], ["aHT", "arterielle Hypertonie"], ["AIS", "Abbreviated Injury Score"], ["Anti-Xa", "Anti-Faktor-Xa-Aktivität"], ["ARDS", "akutes Lungenversagen"], ["ASB", "assistierte Spontanatmung"], ["ASS", "Acetylsalicylsäure"], ["BE", "Basenabweichung"], ["BGA", "Blutgasanalyse"], ["Bili", "Bilirubin"], ["BIPAP", "biphasischer positiver Atemwegsdruck"], ["BK", "Blutkulturen"], ["BPS", "Behavioral Pain Scale"], ["BZ", "Blutzucker"], ["C2", "Alkohol"], ["CAM-ICU", "Delir-Screening"], ["CiCa", "Dialyse mit Citratantikoagulation"], ["CKD", "chronische Nierenerkrankung"], ["COPD", "chronisch obstruktive Lungenerkrankung"], ["CPAP", "kontinuierlicher positiver Atemwegsdruck"], ["CRP", "C-reaktives Protein"], ["CT", "Computertomographie"], ["DK", "Dauerkatheter"], ["DM1", "Diabetes mellitus Typ 1"], ["DM2", "Diabetes mellitus Typ 2"], ["DOAK", "direkte orale Antikoagulanzien"], ["DU", "Druckunterstützung"], ["EK", "Erythrozytenkonzentrat"], ["ELWI", "extravaskulärer Lungenwasserindex"], ["ESBL", "Extended-Spectrum-Betalaktamase"], ["FiO2", "inspiratorische O2-Fraktion"], ["GCS", "Glasgow Coma Scale"], ["Hb", "Hämoglobin"], ["HELLP", "Hämolyse, erhöhte Leberwerte, niedrige Thrombozyten"], ["HF", "Herzfrequenz"], ["HFNC", "High-Flow-Nasenkanüle"], ["HFpEF", "Herzinsuffizienz mit erhaltener Pumpfunktion"], ["HFrEF", "Herzinsuffizienz mit reduzierter Pumpfunktion"], ["HI", "Herzindex"], ["HIV", "humanes Immundefizienz-Virus"], ["HS", "Harnstoff"], ["IAP", "intraabdomineller Druck"], ["ICD", "implantierbarer Defibrillator"], ["IE", "Internationale Einheiten"], ["INR", "International Normalized Ratio"], ["IVF", "In-vitro-Fertilisation"], ["K+", "Kalium"], ["KHK", "koronare Herzkrankheit"], ["Krea", "Kreatinin"], ["LAE", "Lungenarterienembolie"], ["Leukos", "Leukozyten"], ["MAD", "mittlerer arterieller Druck"], ["2MRGN", "multiresistente gramnegative Stäbchen (2 Gruppen)"], ["3MRGN", "multiresistente gramnegative Stäbchen (3 Gruppen)"], ["4MRGN", "multiresistente gramnegative Stäbchen (4 Gruppen)"], ["MRGN", "multiresistente gramnegative Stäbchen"], ["MRSA", "methicillinresistenter S. aureus"], ["MSSA", "methicillinsensibler S. aureus"], ["Na+", "Natrium"], ["NAS", "numerische Analogskala"], ["NASH", "nichtalkoholische Steatohepatitis"], ["NIV", "nichtinvasive Beatmung"], ["NNR", "Nebennierenrinde"], ["O2", "Sauerstoff"], ["OP", "Operation"], ["OSAS", "obstruktives Schlafapnoe-Syndrom"], ["P/F", "Horovitz-Quotient (paO2/FiO2)"], ["paCO2", "arterieller CO2-Partialdruck"], ["pAVK", "periphere arterielle Verschlusskrankheit"], ["PCA", "patientenkontrollierte Analgesie"], ["PCI", "perkutane Koronarintervention"], ["PCT", "Procalcitonin"], ["PEEP", "positiver endexspiratorischer Druck"], ["PiCCO", "Pulskonturanalyse"], ["Pinsp", "Inspirationsdruck"], ["pTT", "partielle Thromboplastinzeit"], ["PVK", "peripherer Venenkatheter"], ["RASS", "Richmond Agitation-Sedation Scale"], ["ScvO2", "zentralvenöse Sättigung"], ["SHT", "Schädel-Hirn-Trauma"], ["SLE", "systemischer Lupus erythematodes"], ["SR", "Sinusrhythmus"], ["TVT", "tiefe Venenthrombose"], ["VAK", "Vollantikoagulation"], ["VE", "Vorerkrankungen"], ["VES", "ventrikuläre Extrasystolen"], ["VHF", "Vorhofflimmern"], ["VKA", "Vitamin-K-Antagonisten"], ["VKOF", "verbrannte Körperoberfläche"], ["VRE", "Vancomycin-resistente Enterokokken"], ["Vt", "Tidalvolumen"], ["Z. n.", "Zustand nach"], ["ZVK", "zentraler Venenkatheter"], ["ΔP", "Driving Pressure"]].map(([k, v]) => [k, v, new RegExp("(^|[^A-Za-zÄÖÜäöüß0-9])" + reEsc(k) + "(?![A-Za-zÄÖÜäöüß0-9+])")]);
+function pbLegende(p, ss) {
+  const o = pbOf(p), T = [p.name, p.diagnose, "VE", ...Object.values(o.txt || {}), ...o.todo || [], ...o.ueb || []];
+  pbSicht(p, "ve").forEach((x) => T.push(x.t));
+  PB_BOX.forEach((b) => pbPars(p, b.k).forEach((k) => {
+    const d = pbDef(p, k), v = pbVal(p, k, ss);
+    T.push(d.l, d.u, v.v);
+    if (d.auto) pbSicht(p, d.auto).forEach((x) => T.push(x.t, x.z));
+  }));
+  const s = T.filter(Boolean).join(" | ");
+  return PB_ABK.filter(([, , re]) => re.test(s)).map(([k, v]) => k + " " + v).join(" · ");
+}
+/* Erst Schreibraum (--g), dann Schrift (--f) nur so weit verkleinern, bis der Inhalt auf eine Seite passt (Messung an einer Kopie in Druckmaßen) */
+function pbFit(el) {
+  if (!el) return;
+  const c = el.cloneNode(true);
+  c.classList.remove("lang");
+  c.classList.add("pbmess");
+  document.body.appendChild(c);
+  let ok = false, f = 1, g = 1;
+  for (const [x, y] of [[1, 1], [1, 0.92], [1, 0.84], [0.95, 0.8], [0.9, 0.76], [0.85, 0.72], [0.8, 0.68], [0.75, 0.64], [0.7, 0.6]]) {
+    f = x;
+    g = y;
+    c.style.setProperty("--f", x);
+    c.style.setProperty("--g", y);
+    if (c.scrollHeight <= c.clientHeight + 1) {
+      ok = true;
+      break;
+    }
+  }
+  c.remove();
+  el.style.setProperty("--f", f);
+  el.style.setProperty("--g", g);
+  el.classList.toggle("lang", !ok);
+}
+/* anklickbares Feld: Antippen, Rechtsklick oder Enter öffnet das Kontextmenü */
+function PbTap({ cls, on, children, lab }) {
+  const go = (e) => {
+    if (!on) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const r = e.currentTarget.getBoundingClientRect();
+    on({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+  };
+  return rce("div", { className: (on ? "pbtap " : "") + (cls || ""), role: on ? "button" : void 0, tabIndex: on ? 0 : void 0, "aria-label": on ? lab : void 0, onClick: go, onContextMenu: go, onKeyDown: (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) go(e);
+  } }, children);
+}
+const pbAutoZeilen = (L) => L.map((x) => rce("div", { key: x.id, className: "pbau" }, rce("b", null, x.t), x.z ? " — " + x.z : ""));
+function PbZelle({ p, b, k, ss, open }) {
+  const d = pbDef(p, k), v = pbVal(p, k, ss), tr = pbTrend(p, k, ss);
+  const au = d.auto ? pbSicht(p, d.auto) : [];
+  return rce(PbTap, { cls: "pbz" + (d.auto ? " au" : ""), lab: d.l, on: (r) => open({ art: "par", b, k, r }) }, rce("div", { className: "pbz-h" }, rce("span", { className: "pbl" }, d.l), !d.auto && rce("span", { className: "pbtr" + (tr ? " sel" : "") }, PB_TR.filter(([t]) => !tr || tr === t).map(([t, z]) => rce("span", { key: t }, z)))), d.auto && pbAutoZeilen(au), d.xa ? rce("div", { className: "pbxa" }, rce("span", null, rce("i", null, "Datum"), rce("b", null, v.d ? crsD(v.d) : "")), rce("span", null, rce("i", null, "Wert"), rce("b", null, v.v || ""))) : v.v ? rce("div", { className: "pbv" + (String(v.v).length > 12 ? " s" : "") }, v.v) : null, d.u && rce("span", { className: "pbu" }, d.u));
+}
+function PbKasten({ p, b, ss, open, links }) {
+  const B = PB_BOXK[b], L = pbPars(p, b);
+  return rce("div", { className: "pbk k-" + b, style: { flexGrow: Math.max(2, L.reduce((n, k) => n + (pbDef(p, k).w || 28), 0)) } }, rce("div", { className: "pbk-i", title: B.t }, rce(Ico, { k: B.ico })), rce("div", { className: "pbk-c" }, L.map((k) => {
+    const w = pbDef(p, k).w || 28;
+    return rce("div", { key: k, className: "pbk-z", style: { flex: `${w} 1 ${(w * 0.8).toFixed(1)}mm` } }, rce(PbZelle, { p, b, k, ss, open }));
+  })), rce("button", { type: "button", className: "pbplus no-print" + (links ? " li" : ""), title: "Parameter hinzufügen: " + B.t, "aria-label": "Parameter hinzufügen: " + B.t, onClick: (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    open({ art: "plus", b, r: { left: r.left, right: r.right, top: r.top, bottom: r.bottom } });
+  } }, "+"));
+}
+function PbFeld({ p, k, cls, open, children }) {
+  const t = (pbOf(p).txt || {})[k];
+  return rce(PbTap, { cls: "pbf f-" + k + (cls ? " " + cls : ""), lab: PB_TXT[k].l, on: (r) => open({ art: "txt", k, r }) }, rce("div", { className: "pbl" }, PB_TXT[k].l), children, t ? rce("div", { className: "pbt" }, t) : null);
+}
+function PbListe({ p, k, open }) {
+  const L = pbOf(p)[k] || [];
+  return rce(PbTap, { cls: "pbli l-" + k, lab: PB_LISTE[k].l, on: (r) => open({ art: "liste", k, r }) }, rce("div", { className: "pbl" }, PB_LISTE[k].l), rce("div", { className: "pbli-e" }, L.map((t, i) => rce("div", { key: i, className: "pbr" }, k === "todo" ? "☐ " : "▸ ", rce("b", null, t)))), rce("div", { className: "pbli-r" }, Array.from({ length: 24 }, (_, i) => rce("div", { key: i, className: "pbr leer" }, k === "todo" ? "☐" : ""))));
+}
+function PbBlatt({ p, ss, open, upd }) {
+  const ref = useRef(null);
+  React.useLayoutEffect(() => pbFit(ref.current));
+  const o = pbOf(p), txt = o.txt || {}, alt = patAlterPb(p);
+  const nm = p.name || txt.name, al = alt != null ? alt : txt.alter;
+  const rows = PB_ROWS.map((r) => r.filter((b) => pbPars(p, b).length > 0)).filter((r) => r.length);
+  const ohne = PB_BOX.filter((b) => !pbPars(p, b.k).length);
+  const ve = pbSicht(p, "ve");
+  const leeren = () => {
+    if (window.confirm("Alle Einträge auf diesem Blatt leeren? Patientendaten in der App bleiben unverändert.")) upd((x) => pbSet(x, (q) => ({ aus: q.aus, plus: q.plus, hide: q.hide })));
+  };
+  const kopfTap = (key, l) => (r) => open({ art: "kopf", k: key, l, r });
+  return rce("div", { className: "pbseite" }, rce("div", { className: "pbbar no-print" }, rce("b", null, p.leer ? "Leeres Blatt" : `${bedLabel(p)} · ${p.name || "ohne Namen"}`), rce("span", { className: "grow" }), ohne.length > 0 && rce("button", { type: "button", className: "btn sm", onClick: (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    open({ art: "kasten", r: { left: r.left, right: r.right, top: r.top, bottom: r.bottom } });
+  } }, "+ Kasten"), pbHatParam(p) && rce("button", { type: "button", className: "btn sm ghost", onClick: () => upd((x) => pbSet(x, (q) => ({ ...q, aus: [], plus: [], hide: [] }))) }, "Parameter zurücksetzen"), pbHatWerte(p) && rce("button", { type: "button", className: "btn sm ghost", onClick: leeren }, "Einträge leeren")), rce("div", { className: "paper pbs", ref }, rce("div", { className: "pbkopf" }, rce("span", null, "Patientenblatt"), rce("span", null, fmtLong(nowISO()), " · Dienst ", rce("span", { className: "shfill" }))), rce("div", { className: "pboben" }, rce("div", { className: "pbsp" }, rce("div", { className: "pbname" }, rce("span", { className: "pbbett" }, p.leer ? "" : bedLabel(p)), rce("div", { className: "pbf f-name" }, rce(PbTap, { cls: "n", lab: "Name", on: p.name ? null : kopfTap("name", "Name") }, nm ? rce("b", null, nm) : rce("span", { className: "pbl" }, "Name")), rce(PbTap, { cls: "a", lab: "Alter", on: alt != null ? null : kopfTap("alter", "Alter") }, al ? rce("b", null, al, " J.") : rce("span", { className: "pbl" }, "Alter")))), rce(PbFeld, { p, k: "dx", open }, p.diagnose ? rce("div", { className: "pbdx" }, p.diagnose) : null), rce(PbFeld, { p, k: "problem", cls: "hoch", open }), rce(PbFeld, { p, k: "ve", cls: "hoch", open }, ve.length > 0 && rce("div", { className: "pbve" }, ve.map((x) => rce("span", { key: x.id, className: x.b ? "pbvak" : "" }, x.t))))), rce("div", { className: "pbzeit" }, rce("div", { className: "pbz1" }, rce("div", { className: "pbpf" }, rce("i", { className: "ln" }), rce("svg", { viewBox: "0 0 10 9" }, rce("path", { d: "M0 0h10L5 9z" }))), rce(PbFeld, { p, k: "verlauf", open }), rce(PbFeld, { p, k: "interv", open })), rce("div", { className: "pbz2" }, rce("div", { className: "pbpf zz" }, rce("i", { className: "ln" }), rce("svg", { viewBox: "0 0 10 9" }, rce("path", { d: "M0 0h10L5 9z" }))), rce("div", { className: "pbz2c" }, rce(PbFeld, { p, k: "ziel", open }), rce(PbFeld, { p, k: "next", open }))))), rows.map((r) => rce("div", { key: r[0], className: "pbrow" }, r.map((b, i) => rce(PbKasten, { key: b, p, b, ss, open, links: r.length > 1 && i === 0 })))), rce("div", { className: "pbunten" }, rce(PbListe, { p, k: "todo", open }), rce(PbListe, { p, k: "ueb", open })), rce("div", { className: "pbleg" }, "Verlauf zum Vorwert einkreisen: ↑ gestiegen, = gleich, ↓ gefallen · ", pbLegende(p, ss), " · Arbeitsdokument, keine Patientenakte. Aliasnamen.")));
+}
+const patAlterPb = (p) => {
+  if (p.leer) return null;
+  const a = numDE((p.burn || {}).alter);
+  if (a != null) return a;
+  const m = String(p.info || "").match(/(\d{1,3})\s*(?:J\b|J\.|Jahre|jährig)/i);
+  return m ? Number(m[1]) : null;
+};
+/* Kontextmenü */
+function PbChips({ c, akt, onPick }) {
+  if (!c || !c.length) return null;
+  return rce("div", { className: "pbm-c" }, c.map((t) => rce("button", { type: "button", key: t, className: "chip" + (akt.indexOf(t) >= 0 ? " on" : ""), "aria-pressed": akt.indexOf(t) >= 0, onClick: () => onPick(t) }, t)));
+}
+function PbToggles({ p, art, upd, kurz }) {
+  const L = pbAuto(p, art), hide = pbOf(p).hide || [];
+  if (!L.length) return null;
+  return rce("div", { className: "pbm-t" }, rce("div", { className: "tag" }, kurz || "Aus der App übernommen — antippen blendet auf dem Blatt aus"), L.map((x) => {
+    const on = hide.indexOf(x.id) < 0;
+    return rce("label", { key: x.id, className: on ? "" : "off" }, rce("input", { type: "checkbox", checked: on, onChange: () => upd((q) => pbSet(q, (o) => ({ ...o, hide: on ? [...o.hide || [], x.id] : (o.hide || []).filter((i) => i !== x.id) }))) }), rce("span", null, rce("b", null, x.t), x.z ? " — " + x.z : ""));
+  }));
+}
+function PbWeg({ b, k, upd, close }) {
+  return rce("div", { className: "pbm-r" }, rce("button", { type: "button", className: "btn sm danger ghost", onClick: () => {
+    upd((q) => pbRmPar(q, b, k));
+    close();
+  } }, "Parameter entfernen"), pbBase(b).indexOf(k) >= 0 && rce("button", { type: "button", className: "btn sm danger ghost", onClick: () => {
+    pbRmAlle(b, k);
+    upd((q) => pbSet(q, (o) => ({ ...o, aus: pbOhne(o.aus, k), plus: pbOhne(o.plus, k) })));
+    close();
+  } }, "bei allen entfernen"));
+}
+function PbMenu({ m, p, ss, upd, close }) {
+  const ref = useRef(null);
+  const [frei, setFrei] = useState("");
+  const [alle, setAlle] = useState(false);
+  const [pos, setPos] = useState({ left: -9999, top: 0 });
+  const fein = useMemo(() => !!(window.matchMedia && window.matchMedia("(pointer:fine)").matches), []);
+  const d = m.art === "par" ? pbDef(p, m.k) : null;
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const W = window.innerWidth, Ho = window.innerHeight;
+    if (W < 620) return setPos(null);
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const top = m.r.bottom + 6 + h <= Ho - 8 ? m.r.bottom + 6 : m.r.top - 6 - h >= 8 ? m.r.top - 6 - h : Math.max(8, Ho - h - 8);
+    setPos({ left: Math.min(Math.max(8, m.r.left), Math.max(8, W - w - 8)), top });
+  }, [m]);
+  useEffect(() => {
+    const h = (e) => {
+      if (e.key === "Escape") close();
+    };
+    document.addEventListener("keydown", h);
+    return () => document.removeEventListener("keydown", h);
+  }, []);
+  const zu = (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      close();
+    }
+  };
+  let titel = "", inhalt = null;
+  if (m.art === "par") {
+    const v = pbVal(p, m.k, ss), tr = pbTrend(p, m.k, ss);
+    const put = (x) => upd((q) => pbPut(q, m.k, x, ss));
+    titel = d.l;
+    inhalt = rce(React.Fragment, null, d.auto && rce(PbToggles, { p, art: d.auto, upd }), rce(PbChips, { c: d.c, akt: d.m ? d.c.filter((t) => pbHat(v.v, t)) : [v.v], onPick: pbWahl(upd, m.k, ss) }), rce("div", { className: "pbm-i" }, d.xa && rce("input", { type: "date", value: v.d || "", "aria-label": "Datum", onChange: (e) => put({ d: e.target.value }) }), rce("input", { autoFocus: fein, value: v.v || "", placeholder: d.auto ? "Ergänzung, frei" : d.xa ? "Wert" : "frei eintragen" + (d.u ? " (" + d.u + ")" : ""), "aria-label": d.l + " frei eintragen", onChange: (e) => put({ v: e.target.value }), onKeyDown: zu })), !d.auto && rce("div", { className: "pbm-p" }, PB_TR.map(([t, z, l]) => rce("button", { type: "button", key: t, className: "btn" + (tr === t ? " primary" : ""), "aria-pressed": tr === t, title: l, "aria-label": l, onClick: () => pbPfeil(upd, m.k, ss)(t) }, z)), (v.v || v.tr || v.d) && rce("button", { type: "button", className: "btn ghost", onClick: () => put(pbLeer) }, "leeren")), rce(PbWeg, { b: m.b, k: m.k, upd, close }));
+  } else if (m.art === "weg") {
+    titel = pbDef(p, m.k).l;
+    inhalt = rce(PbWeg, { b: m.b, k: m.k, upd, close });
+  } else if (m.art === "txt") {
+    const D = PB_TXT[m.k], v = (pbOf(p).txt || {})[m.k] || "";
+    const put = pbTxtSet(upd, m.k);
+    titel = D.l;
+    inhalt = rce(React.Fragment, null, m.k === "ve" && rce(PbToggles, { p, art: "ve", upd }), rce(PbChips, { c: D.c, akt: D.c.filter((t) => pbHat(v, t)), onPick: pbTxtWahl(upd, m.k) }), rce("textarea", { autoFocus: fein, rows: D.z ? 5 : 3, value: v, placeholder: D.ph || "frei eintragen", "aria-label": D.l, onChange: (e) => put(e.target.value) }), v && rce("div", { className: "pbm-r" }, rce("button", { type: "button", className: "btn sm ghost", onClick: () => put("") }, "leeren")));
+  } else if (m.art === "kopf") {
+    const v = (pbOf(p).txt || {})[m.k] || "";
+    titel = m.l;
+    inhalt = rce("input", { autoFocus: true, value: v, inputMode: m.k === "alter" ? "numeric" : void 0, placeholder: m.k === "alter" ? "Jahre" : "Alias, kein echter Name", "aria-label": m.l, onChange: (e) => {
+      const t = e.target.value;
+      upd((q) => pbSet(q, (o) => ({ ...o, txt: { ...o.txt || {}, [m.k]: t } })));
+    }, onKeyDown: zu });
+  } else if (m.art === "liste") {
+    const D = PB_LISTE[m.k], L = pbOf(p)[m.k] || [];
+    const set = pbListe(upd, m.k);
+    const add = () => {
+      const t = frei.trim();
+      if (!t) return close();
+      set((a) => [...a, t]);
+      setFrei("");
+    };
+    titel = D.l;
+    inhalt = rce(React.Fragment, null, L.length > 0 && rce("div", { className: "pbm-l" }, L.map((t, i) => rce("div", { key: i }, rce("span", null, t), rce("button", { type: "button", className: "sl2-x", "aria-label": t + " entfernen", onClick: () => set((a) => a.filter((_, j) => j !== i)) }, "×")))), rce(PbChips, { c: D.c, akt: L, onPick: (t) => set((a) => a.indexOf(t) >= 0 ? a.filter((x) => x !== t) : [...a, t]) }), rce("div", { className: "pbm-i" }, rce("input", { autoFocus: fein, value: frei, placeholder: "frei eintragen, Enter", "aria-label": D.l + " frei eintragen", onChange: (e) => setFrei(e.target.value), onKeyDown: (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        add();
+      }
+    } }), rce("button", { type: "button", className: "addbtn", "aria-label": "hinzufügen", onClick: add }, "+")));
+  } else if (m.art === "plus") {
+    const B = PB_BOXK[m.b], da = pbPars(p, m.b);
+    const mehr = [...B.std, ...B.mehr].filter((k) => da.indexOf(k) < 0);
+    const add = (k, l) => {
+      if (alle) {
+        pbAddAlle(m.b, k, l);
+        upd((q) => pbSet(q, (o) => ({ ...o, aus: pbOhne(o.aus, k), plus: pbOhne(o.plus, k) })));
+      } else upd((q) => pbAddPar(q, m.b, k, l));
+    };
+    const neu = () => {
+      const t = frei.trim();
+      if (!t) return;
+      add("x" + uid(), t);
+      setFrei("");
+      close();
+    };
+    titel = B.t + ": Parameter hinzufügen";
+    inhalt = rce(React.Fragment, null, rce("div", { className: "pbm-c" }, mehr.map((k) => rce("button", { type: "button", key: k, className: "chip", onClick: () => add(k) }, "+ ", PB_PAR[k].l))), rce("div", { className: "pbm-i" }, rce("input", { autoFocus: fein, value: frei, placeholder: "eigener Parameter", "aria-label": "eigener Parameter", onChange: (e) => setFrei(e.target.value), onKeyDown: (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        neu();
+      }
+    } }), rce("button", { type: "button", className: "addbtn", "aria-label": "hinzufügen", onClick: neu }, "+")), rce("label", { className: "pbm-a" }, rce("input", { type: "checkbox", checked: alle, onChange: () => setAlle(!alle) }), "bei allen Patienten"));
+  } else if (m.art === "kasten") {
+    titel = "Kasten hinzufügen";
+    inhalt = rce("div", { className: "pbm-c" }, PB_BOX.filter((b) => !pbPars(p, b.k).length).map((b) => rce("button", { type: "button", key: b.k, className: "chip", onClick: () => {
+      upd((q) => (b.std.length ? b.std : b.mehr).reduce((x, k) => pbAddPar(x, b.k, k), q));
+      close();
+    } }, "+ ", b.t)));
+  }
+  return rce("div", { className: "pbm-bg no-print", onClick: close, onContextMenu: (e) => {
+    if (e.target === e.currentTarget) {
+      e.preventDefault();
+      close();
+    }
+  } }, rce("div", { ref, className: "pbm" + (pos ? "" : " unten"), role: "dialog", "aria-label": titel, style: pos || void 0, onClick: (e) => e.stopPropagation() }, rce("div", { className: "pbm-h" }, rce("b", null, titel), rce("button", { type: "button", className: "btn sm primary", onClick: close }, "fertig")), inhalt));
+}
+/* Auswahlwörter im Freitext erkennen und wieder herausnehmen */
+const pbWort = (t) => new RegExp("(^|,\\s+|\\n)" + reEsc(t) + "(?=$|,\\s|\\n)");
+const pbHat = (v, t) => pbWort(t).test(String(v || ""));
+const pbWeg = (v, t) => String(v || "").replace(pbWort(t), "").replace(/^(,\s+|\n)+/, "");
+function usePbNeu() {
+  const [, setN] = useState(0);
+  useEffect(() => {
+    const h = () => setN((n) => n + 1);
+    window.addEventListener("burnicu-pblatt", h);
+    return () => window.removeEventListener("burnicu-pblatt", h);
+  }, []);
+}
+function PbControls({ pats }) {
+  usePbNeu();
+  const mine = pbDruckbar(pats);
+  const leer = Math.max(pbOpt.leer, mine.length ? 0 : 1);
+  const setL = (n) => {
+    pbOpt.leer = Math.min(8, Math.max(0, n));
+    pbFire();
+  };
+  return rce(React.Fragment, null, mine.map((p) => rce("button", { type: "button", key: p.id, className: "chip" + (pbOpt.ohne[p.id] ? "" : " on"), "aria-pressed": !pbOpt.ohne[p.id], style: { minHeight: 44 }, onClick: () => {
+    pbOpt.ohne = { ...pbOpt.ohne, [p.id]: !pbOpt.ohne[p.id] };
+    pbFire();
+  } }, bedLabel(p), " · ", p.name || "ohne Namen")), rce("div", { className: "seg pbseg" }, rce("button", { type: "button", "aria-label": "ein leeres Blatt weniger", onClick: () => setL(leer - 1) }, "−"), rce("span", null, leer, leer === 1 ? " leeres Blatt" : " leere Blätter"), rce("button", { type: "button", "aria-label": "ein leeres Blatt mehr", onClick: () => setL(leer + 1) }, "+")), (PB_CFG.aus.length > 0 || PB_CFG.plus.length > 0) && rce("button", { type: "button", className: "btn sm ghost", onClick: () => {
+    if (window.confirm("Parameter-Vorlage für alle Patienten auf den Standard zurücksetzen?")) pbCfgSet(pbCfgLeer());
+  } }, "Vorlage zurücksetzen"), rce(Info, { t: "Eine DIN-A4-Seite je Patient. Übernommen werden nur Name, Alter, Diagnose, VE sowie Keim und AB aus Infektio, alles andere bleibt leer. Feld antippen (am PC auch Rechtsklick): Auswahl, freier Text, Verlaufspfeil, Parameter entfernen. „+“ am Rand fügt Parameter hinzu. Eingetragene Messwerte gelten nur für die laufende Schicht und verschwinden danach vom Blatt; Problem, Verlauf, Ziel und To-dos bleiben bis „Einträge leeren“. Dieselben Einträge gibt es als eigene Eingabemaske: Patient öffnen, „→ Blatt“." }));
+}
+function PbArea({ state, pats, onUpd }) {
+  usePbNeu();
+  const [m, setM] = useState(null);
+  const mine = pbDruckbar(pats), ss = state.shiftStart;
+  useEffect(() => () => {
+    pbOpt.ohne = {};
+  }, []);
+  const leer = Math.max(pbOpt.leer, mine.length ? 0 : 1);
+  const L = [...mine.filter((p) => !pbOpt.ohne[p.id]).slice().sort(sortPat), ...Array.from({ length: leer }, (_, i) => PB_LEER["leer" + i] || { id: "leer" + i, leer: true, name: "", vorerkrankungen: [] })];
+  const updOf = (p) => (fn) => {
+    if (!p.leer) return onUpd(p.id, fn);
+    PB_LEER[p.id] = fn(PB_LEER[p.id] || p);
+    pbFire();
+  };
+  const cur = m && L.find((p) => p.id === m.pid);
+  return rce("div", { className: "pbw" }, !L.length && rce("div", { className: "pempty" }, "Kein Patient ausgewählt."), L.map((p) => rce(PbBlatt, { key: p.id, p, ss, upd: updOf(p), open: (x) => setM({ ...x, pid: p.id, n: uid() }) })), cur && rce(PbMenu, { key: m.n, m, p: cur, ss, upd: updOf(cur), close: () => setM(null) }));
+}
+
+/* ===== 3.29.0: Eingabemaske „Blatt“ (wie Shorti, gilt je Patient; ersetzt die IMC-Ansicht) ===== */
+const isBlatt = (p) => !!(p && p.blatt && !p.shorti);
+const toBlatt = (x) => ({ ...x, blatt: true, shorti: false });
+const fromBlatt = (x, ziel) => ziel === "shorti" ? toShorti(x) : ALLTAG ? { ...x, blatt: false, major: ziel === "its" } : { ...x, blatt: false };
+const pbDruckbar = (pats) => pats.filter((p) => p.mine || isBlatt(p));
+function BlattBtn({ onUpdate, cls }) {
+  return rce("button", { type: "button", className: "btn blbtn" + (cls ? " " + cls : ""), onClick: () => onUpdate(toBlatt), title: "nur dieser Patient: Eingabemaske zum Patientenblatt A4" }, "→ Blatt");
+}
+function pbDruck(ids, pats) {
+  pbOpt.ohne = Object.fromEntries(pbDruckbar(pats).filter((q) => ids.indexOf(q.id) < 0).map((q) => [q.id, true]));
+  pbOpt.leer = 0;
+  window.dispatchEvent(new CustomEvent("burnicu-druck", { detail: { mode: "pblatt" } }));
+}
+/* Einträge des Blatts als Zeilen [Beschriftung, Text] — für Karten, andere Ansichten und den Druck „Schicht & Übergabe“ */
+function pbZeilen(p, ss) {
+  const o = pbOf(p), txt = o.txt || {}, Z = [];
+  ["problem", "ziel", "next", "verlauf", "interv", "ve", "dx"].forEach((k) => {
+    if (txt[k]) Z.push([k === "dx" ? "Diagnose" : k === "ve" ? "VE" : PB_TXT[k].l, String(txt[k]).trim().replace(/\n+/g, " · ")]);
+  });
+  PB_BOX.forEach((B) => {
+    const w = pbPars(p, B.k).map((k) => {
+      const d = pbDef(p, k), v = pbVal(p, k, ss), tr = PB_TR.find(([t]) => t === pbTrend(p, k, ss));
+      if (!v.v && !v.d && !tr) return "";
+      return [d.l, v.v, v.v && d.u, v.d ? "(" + crsD(v.d) + ")" : "", tr && tr[1]].filter(Boolean).join(" ");
+    }).filter(Boolean);
+    if (w.length) Z.push([B.t, w.join(" · ")]);
+  });
+  ["todo", "ueb"].forEach((k) => {
+    if ((o[k] || []).length) Z.push([PB_LISTE[k].l, o[k].join(" · ")]);
+  });
+  return Z;
+}
+/* in ITS, Shorti und einfacher Maske: was auf dem Blatt steht, bleibt sichtbar */
+function PbRest({ p, ss }) {
+  const Z = pbZeilen(p, ss);
+  if (!Z.length) return null;
+  return rce("details", { className: "tvcard pbrest" }, rce("summary", null, rce(Ico, { k: "notiz" }), " Vom Patientenblatt", rce("span", { className: "tag" }, Z.length, Z.length === 1 ? " Eintrag" : " Einträge")), Z.map(([l, t]) => rce("div", { key: l, className: "sl2-r" }, rce("span", { className: "lb" }, l), rce("span", { className: "v" }, t))));
+}
+function PbRestDruck({ p, ss }) {
+  const Z = pbZeilen(p, ss);
+  return Z.length ? rce("div", { className: "pr" }, rce("span", { className: "l" }, rce(Ico, { k: "notiz" }), "Blatt"), rce("span", { className: "v" }, Z.map(([l, t], i) => rce(React.Fragment, { key: l }, i ? " · " : "", rce("b", null, l, ": "), t)))) : null;
+}
+function BlFeld({ p, k, onUpdate, rows }) {
+  const D = PB_TXT[k], v = (pbOf(p).txt || {})[k] || "";
+  return rce("div", { className: "blf" }, rce("div", { className: "bl-l" }, D.l), rce(ShArea, { value: v, onSave: pbTxtSet(onUpdate, k), rows, ph: D.ph || "frei eintragen oder unten wählen" }), rce(PbChips, { c: D.c, akt: D.c.filter((t) => pbHat(v, t)), onPick: pbTxtWahl(onUpdate, k) }));
+}
+function BlKasten({ p, b, ss, onUpdate, children }) {
+  const B = PB_BOXK[b];
+  const L = pbPars(p, b).filter((k) => !pbDef(p, k).auto);
+  const [akt, setAkt] = useState(null);
+  const [m, setM] = useState(null);
+  const a = L.indexOf(akt) >= 0 ? akt : L.find((k) => pbDef(p, k).c.length) || null;
+  const auf = (art, k) => (e) => {
+    e.stopPropagation();
+    const r = e.currentTarget.getBoundingClientRect();
+    setM({ art, b, k, r: { left: r.left, right: r.right, top: r.top, bottom: r.bottom } });
+  };
+  const da = a ? pbDef(p, a) : null, va = a ? pbVal(p, a, ss) : {};
+  const feld = (k) => {
+    const d = pbDef(p, k), v = pbVal(p, k, ss), alt = pbAlt(p, k, ss), tr = pbTrend(p, k, ss);
+    return rce("div", { key: k, className: "bl-t" + (k === a ? " on" : ""), style: { flex: `${d.w || 28} 1 ${Math.min(126, Math.max(104, (d.w || 28) * 3.6))}px` }, onClick: () => setAkt(k), onKeyUp: (e) => e.key === "Tab" && setAkt(k) }, rce("div", { className: "bl-h" }, rce("span", { className: "bl-l" }, d.l, d.u ? rce("small", null, " ", d.u) : null), rce("button", { type: "button", className: "sl2-x", onClick: auf("weg", k), "aria-label": d.l + " entfernen", title: "Parameter entfernen" }, "×")), d.xa && rce("input", { type: "date", value: v.d || "", "aria-label": d.l + " Datum", onChange: (e) => {
+      const t = e.target.value;
+      onUpdate((x) => pbPut(x, k, { d: t }, ss));
+    } }), rce("input", { value: v.v || "", "aria-label": d.l, placeholder: alt ? "zuletzt " + alt.v : d.xa ? "Wert" : "", onChange: (e) => {
+      const t = e.target.value;
+      onUpdate((x) => pbPut(x, k, { v: t }, ss));
+    } }), rce("div", { className: "bl-p", role: "group", "aria-label": "Verlauf " + d.l }, PB_TR.map(([t, z, l]) => rce("button", { type: "button", key: t, className: tr === t ? "on" : "", "aria-pressed": tr === t, "aria-label": d.l + " " + l, title: t === "eq" && !v.v && alt ? "gleich — übernimmt " + alt.v : l, onClick: () => pbPfeil(onUpdate, k, ss)(t) }, z))));
+  };
+  return rce("section", { className: "tvcard blk k-" + b }, rce("div", { className: "tvcard-h" }, rce("h2", null, rce(Ico, { k: B.ico }), " ", b === "infekt" ? "Infektwerte" : B.t), rce("button", { type: "button", className: "btn sm ghost", onClick: auf("plus") }, "+ Parameter")), children, L.length > 0 && rce("div", { className: "bl-g" }, L.map(feld)), da && da.c.length > 0 && rce("div", { className: "bl-c" }, rce("span", { className: "tag" }, da.l), rce(PbChips, { c: da.c, akt: da.m ? da.c.filter((t) => pbHat(va.v, t)) : [va.v], onPick: pbWahl(onUpdate, a, ss) })), m && rce(PbMenu, { m, p, ss, upd: onUpdate, close: () => setM(null) }));
+}
+function BlListe({ p, k, onUpdate }) {
+  const D = PB_LISTE[k], L = pbOf(p)[k] || [], set = pbListe(onUpdate, k);
+  return rce("section", { className: "tvcard bll l-" + k }, rce("div", { className: "tvcard-h" }, rce("h2", null, rce(Ico, { k: k === "todo" ? "todo" : "flag" }), " ", D.l), L.length > 0 && rce("span", { className: "tag" }, L.length)), rce("div", { className: "pbm-l" }, L.map((t, i) => rce("div", { key: i }, rce("span", null, t), rce("button", { type: "button", className: "sl2-x", "aria-label": t + " entfernen", onClick: () => set((a) => a.filter((_, n) => n !== i)) }, "×")))), rce(QIn, { ph: "frei eintragen, Enter", onSave: (v) => set((a) => [...a, v.trim()]) }), rce(PbChips, { c: D.c, akt: L, onPick: (t) => set((a) => a.indexOf(t) >= 0 ? a.filter((x) => x !== t) : [...a, t]) }));
+}
+const BL_INFO = "Eingabemaske zum Patientenblatt A4. Aus der App kommen nur Name, Alter, Diagnose, VE, Keim und AB; der Rest startet leer. Messwerte gelten für die laufende Schicht: danach ist das Feld wieder leer, der letzte Wert steht grau darin und dient für den Pfeil, „=“ übernimmt ihn. × entfernt einen Parameter, „+ Parameter“ holt ihn zurück oder legt eigene an. Alle Daten der anderen Ansichten bleiben erhalten; die Einträge vom Blatt fließen nicht in Fokus, Labor und Arztbrief ein.";
+function BlattPatient({ p, pats, onOpenPat, shiftStart, onBack, onEdit, onUpdate, onWord, onBrief, infektioUrl }) {
+  usePbNeu();
+  const onUpdRaw = onUpdate;
+  onUpdate = (fn) => onUpdRaw((x) => postUpdate(x, typeof fn === "function" ? fn(x) : fn));
+  const ss = shiftStart, alt = patAlterPb(p);
+  const [m, setM] = useState(null);
+  const sw = (z) => () => onUpdate((x) => fromBlatt(x, z));
+  const box = (b, ch) => rce(BlKasten, { key: b, p, b, ss, onUpdate }, ch);
+  const da = (b) => pbPars(p, b).length > 0;
+  const ohne = PB_BOX.filter((B) => B.k !== "infekt" && !da(B.k));
+  const kopf = rce("div", { className: "slimhead imchead" }, rce("button", { type: "button", className: "iconbtn", onClick: onBack, "aria-label": "Zurück" }, "‹"), rce("span", { className: "bedtag" }, bedLabel(p)), rce("h1", null, p.name || "ohne Namen"), rce("span", { className: "shbadge bl" }, "Blatt"), rce(VAKBadge, { p }), rce(CicaBadge, { p }), rce("span", { className: "grow" }), rce("button", { type: "button", className: "btn sm primary", onClick: () => pbDruck([p.id], pats) }, "Blatt drucken"), ALLTAG && rce("button", { type: "button", className: "btn sm ghost", onClick: sw("simple"), title: "nur dieser Patient: einfache Maske" }, "→ einfache Maske"), rce("button", { type: "button", className: "btn sm itsbtn", onClick: sw("its"), title: "nur dieser Patient: ausführliche Ansicht mit allen Reitern" }, ALLTAG ? "→ Intensivpatient" : "→ ITS"), rce(ShortiBtn, { onUpdate, cls: "sm" }), rce("button", { type: "button", className: "btn sm ghost", onClick: onEdit }, "Stammdaten"), onBrief && rce("button", { type: "button", className: "btn sm blue", onClick: onBrief }, "Arztbrief"));
+  const links = rce("div", { className: "imc-col" }, rce("section", { className: "tvcard blk f-problem" }, rce(BlFeld, { p, k: "problem", onUpdate, rows: 2 })), rce("section", { className: "tvcard blk f-ziel" }, rce(BlFeld, { p, k: "ziel", onUpdate, rows: 2 }), rce(BlFeld, { p, k: "next", onUpdate, rows: 2 })), rce("section", { className: "tvcard blk f-verlauf" }, rce(BlFeld, { p, k: "verlauf", onUpdate, rows: 4 }), rce(BlFeld, { p, k: "interv", onUpdate, rows: 4 })), rce("section", { className: "tvcard blk f-ve" }, rce("div", { className: "tvcard-h" }, rce("h2", null, "Relevante VE"), rce("button", { type: "button", className: "btn sm ghost", onClick: onEdit }, "bearbeiten")), rce(PbToggles, { p, art: "ve", upd: onUpdate }), rce(ShArea, { value: (pbOf(p).txt || {}).ve || "", onSave: pbTxtSet(onUpdate, "ve"), rows: 1, ph: "Ergänzung nur für das Blatt" })), rce(BlListe, { p, k: "todo", onUpdate }), rce(BlListe, { p, k: "ueb", onUpdate }));
+  const rechts = rce("div", { className: "imc-col" }, ["neuro", "pulmo", "kreis", "niere", "ger"].filter(da).map((b) => box(b)), rce(ShInfekt, { p, onUpdate, ss, infektioUrl, onWord }), box("infekt", rce(React.Fragment, null, rce(PbToggles, { p, art: "keim", upd: onUpdate, kurz: "Keim auf dem Blatt" }), rce(PbToggles, { p, art: "ab", upd: onUpdate, kurz: "AB auf dem Blatt" }))), ["abd", "wunde"].filter(da).map((b) => box(b)), ohne.length > 0 && rce("div", null, rce("button", { type: "button", className: "btn sm ghost", onClick: (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setM({ art: "kasten", r: { left: r.left, right: r.right, top: r.top, bottom: r.bottom } });
+  } }, "+ Kasten")));
+  return rce(PatCtx.Provider, { value: { p, ss, onUpdate } }, rce("div", { className: "tv" }, rce(TvRail, { pats, cur: p.id, onOpen: onOpenPat, onBack }), rce("div", { className: "tvmain" }, rce("div", { className: "imcview shview blview", key: p.id }, kopf, rce("div", { className: "slimmeta" }, alt != null ? alt + " J. " : rce("button", { type: "button", className: "linkbtn", onClick: onEdit }, "Alter fehlt — in den Stammdaten ergänzen"), rce(Info, { t: BL_INFO })), rce("div", { className: "diag-row" }, rce("span", { className: "lb", style: { paddingTop: 12 } }, "Diagnose"), rce(DiagInput, { value: p.diagnose || "", onChange: (val) => onUpdate((x) => ({ ...x, diagnose: val })) })), rce(FoldOpenCtx.Provider, { value: true }, rce(LappenPanel, { p, onUpdate })), rce("div", { className: "sh-grid" }, links, rechts), m && rce(PbMenu, { m, p, ss, upd: onUpdate, close: () => setM(null) })))));
+}
+/* Meine Schicht: Karten der Patienten mit Blatt-Maske */
+function BlattCards({ pats, alle, onOpen, ss }) {
+  if (!pats || !pats.length) return null;
+  const r = (l, v) => v ? rce("div", { key: l, className: "sl2-r" }, rce("span", { className: "lb" }, l), rce("span", { className: "v" }, v)) : null;
+  return rce("div", { className: "imcsec shsec" }, rce("h2", null, rce("span", { className: "shbadge bl" }, "Blatt"), " Patienten mit Blatt-Maske (", pats.length, ") ", rce("button", { type: "button", className: "btn sm", onClick: () => pbDruck(pats.map((p) => p.id), alle) }, "Blätter drucken")), rce("div", { className: "slimgrid imc-cards" }, pats.map((p) => {
+    const Z = pbZeilen(p, ss).filter(([l]) => l !== "Verlauf bisher" && l !== "Interventionen bisher");
+    return rce("div", { key: p.id, className: "slimcard sl2c imc-card" }, rce("button", { type: "button", className: "slimcard-h", onClick: () => onOpen(p.id) }, rce("span", { className: "bedtag" }, bedLabel(p)), rce("b", null, p.name || "ohne Namen"), rce("span", { className: "tag" }, patAlterPb(p) != null ? patAlterPb(p) + " J." : "")), rce("div", { className: "slimdiag" }, p.diagnose || rce("span", { className: "dim" }, "keine Diagnose")), Z.map(([l, t]) => r(l, t)), r("Keim", pbSicht(p, "keim").map((x) => x.t).join(" · ")), r("AB", pbSicht(p, "ab").map((x) => x.t + (x.z ? " (" + x.z.split(",")[0] + ")" : "")).join(" · ")));
+  })));
 }
 
   ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App, null));
