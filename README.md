@@ -1,6 +1,6 @@
 # BurnICU — V1 Schicht- und Übergabeliste
 
-Version 3.29.1 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
+Version 3.29.2 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
 Adresse: https://ftigiser-collab.github.io/BurnICU/
 
 Daten bleiben ausschließlich lokal auf dem Gerät (Browserspeicher). Arbeitsdokument, keine Patientenakte — Aliasnamen verwenden.
@@ -14,6 +14,15 @@ Die Dateien sind kein Installationspaket — installiert wird die App erst von d
    `index.html`, `sw.js`, `version.json`, `manifest.webmanifest`, `v1-alt.html`, `README.md`
    Gleichnamige Dateien werden ersetzt. Der Ordner `icons/` bleibt unverändert, er ist schon im Repo.
 3. „Commit changes“. Nach 1–2 Minuten ist die neue Version unter der Adresse oben online (Settings → Pages: Branch `main`, `/ (root)`).
+
+## Neu in 3.29.2
+
+- **Blatt: Dosen und Laufraten.** Zu jedem gewählten Medikament (Sedierung, Analgesie, Diuretikum, weitere Antikoagulation) erscheint eine Zeile für die Dosis: Perfusoren mit gewichtsadaptierter Dosis und ml/h, in beide Richtungen umgerechnet; übrige Medikamente frei bzw. per Schnellwahl nach SOP, z. B. Hydromorphon retard 2 / 4 / 8 mg 1-0-1, akut 1,3 mg b. B.
+- Noradrenalin, Dobutamin und Adrenalin haben zusätzlich ein ml/h-Feld (Umrechnung mit Gewicht und hinterlegter Konzentration), Vasopressin und Heparin ein ml/h-Feld ohne Umrechnung. Ohne Gewicht wird nicht umgerechnet.
+- Im Druck steht je Medikament eine Zeile; ohne Dosis mit Schreiblinie und Einheit. Neuer Parameter „Weitere Perfusoren“ im Kreislauf („+ Parameter“).
+- Hydromorphon ist in der Auswahl in retard und akut getrennt.
+- **Laborwerte auf dem Blatt** haben einen kleinen Verlauf: neuer Wert unter „neu“, der neueste steht groß und fett, der vorherige klein daneben (mit automatischem Pfeil), nach 48 h werden sie gelöscht. Sie bleiben damit auch über den Schichtwechsel stehen; ist der neueste nicht von heute, steht das Datum dabei.
+- Auch in den übrigen Drucken (Schicht & Übergabe, Shorti, einfache Maske) ist der neueste Laborwert jetzt größer und fetter als der alte; der graue Rand um die Seite wird nicht mehr mitgedruckt.
 
 ## Neu in 3.29.1
 
