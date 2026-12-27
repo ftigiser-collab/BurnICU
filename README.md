@@ -1,6 +1,6 @@
 # BurnICU — V1 Schicht- und Übergabeliste
 
-Version 3.29.6 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
+Version 3.29.7 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
 Adresse: https://ftigiser-collab.github.io/BurnICU/
 
 Daten bleiben ausschließlich lokal auf dem Gerät (Browserspeicher). Arbeitsdokument, keine Patientenakte — Aliasnamen verwenden.
@@ -14,6 +14,11 @@ Die Dateien sind kein Installationspaket — installiert wird die App erst von d
    `index.html`, `sw.js`, `version.json`, `manifest.webmanifest`, `v1-alt.html`, `README.md`
    Gleichnamige Dateien werden ersetzt. Der Ordner `icons/` bleibt unverändert, er ist schon im Repo.
 3. „Commit changes“. Nach 1–2 Minuten ist die neue Version unter der Adresse oben online (Settings → Pages: Branch `main`, `/ (root)`).
+
+## Neu in 3.29.7
+
+- **Blatt: Einträge ein- und ausklappen.** „Verlauf bisher“, „Interventionen bisher“ und „Nächste Intervention“ haben ab zwei Einträgen (oder bei langem Text) einen Knopf „einklappen“, in der Maske und auf dem Blatt unter „Drucken“. Eingeklappt bleibt der jüngste Eintrag stehen, bei „Nächste Intervention“ der nächste anstehende, dazu „+ x weitere Einträge“.
+- Maske und Druck werden getrennt eingeklappt und je Patient gemerkt: Was in der Maske eingeklappt ist, wird trotzdem vollständig gedruckt, solange es nicht auch auf dem Blatt eingeklappt ist. Karten und Arztbrief zeigen weiterhin alles.
 
 ## Neu in 3.29.6
 
