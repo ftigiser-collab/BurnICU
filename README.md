@@ -1,6 +1,6 @@
 # BurnICU — V1 Schicht- und Übergabeliste
 
-Version 3.30.2 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
+Version 3.30.3 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
 Adresse: https://ftigiser-collab.github.io/BurnICU/
 
 Daten bleiben ausschließlich lokal auf dem Gerät (Browserspeicher). Arbeitsdokument, keine Patientenakte — Aliasnamen verwenden.
@@ -14,6 +14,11 @@ Die Dateien sind kein Installationspaket — installiert wird die App erst von d
    `index.html`, `sw.js`, `version.json`, `manifest.webmanifest`, `v1-alt.html`, `README.md`
    Gleichnamige Dateien werden ersetzt. Der Ordner `icons/` bleibt unverändert, er ist schon im Repo.
 3. „Commit changes“. Nach 1–2 Minuten ist die neue Version unter der Adresse oben online (Settings → Pages: Branch `main`, `/ (root)`).
+
+## Neu in 3.30.3
+
+- **Blatt, Ernährungsreiter: letzter Stuhlgang.** Heute, gestern, vorgestern oder Datum; ab 3 Tagen mit Hinweis auf die SOP. Steht auf dem Ausdruck im Kasten Ernährung, ohne Eintrag als Zeile zum Ausfüllen.
+- Der Eintrag ist derselbe wie unter Abdomen in der ITS-Ansicht. Ein späteres Datum legt einen neuen Eintrag an, ein früheres korrigiert den letzten.
 
 ## Neu in 3.30.2
 

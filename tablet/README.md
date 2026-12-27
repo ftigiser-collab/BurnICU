@@ -2,7 +2,12 @@
 
 Adresse: https://ftigiser-collab.github.io/BurnICU/tablet/
 
-Alltagstaugliche Version der BurnICU-App (vorher „Tablet-Test“). Gleicher Stand wie BurnICU 3.30.2, nutzt **dieselben Daten** (gleicher Browserspeicher auf derselben Adresse) — was hier eingetragen wird, steht auch in der Original-App und umgekehrt. Eigener Offline-Speicher und eigenes Update.
+Alltagstaugliche Version der BurnICU-App (vorher „Tablet-Test“). Gleicher Stand wie BurnICU 3.30.3, nutzt **dieselben Daten** (gleicher Browserspeicher auf derselben Adresse) — was hier eingetragen wird, steht auch in der Original-App und umgekehrt. Eigener Offline-Speicher und eigenes Update.
+
+## Neu in 3.30.3
+
+- **Blatt, Ernährungsreiter: letzter Stuhlgang.** Heute, gestern, vorgestern oder Datum; ab 3 Tagen mit Hinweis auf die SOP. Steht auf dem Ausdruck im Kasten Ernährung, ohne Eintrag als Zeile zum Ausfüllen.
+- Der Eintrag ist derselbe wie unter Abdomen in der ITS-Ansicht. Ein späteres Datum legt einen neuen Eintrag an, ein früheres korrigiert den letzten.
 
 ## Neu in 3.30.2
 
@@ -82,7 +87,7 @@ Alltagstaugliche Version der BurnICU-App (vorher „Tablet-Test“). Gleicher St
 
 - **Shorti** (Kurzmaske für kurze Einsätze) und zwei neue Druckformate „Shorti · Schicht“ / „Shorti · Übergabe“ sowie der Infektionsteil auf Stand Infektio v4.6 — Details in der README der Original-App. In der Alltagsversion schalten „→ einfache Maske“ und „→ Intensivpatient“ zurück; in den Stammdaten: Maske einfach / Intensiv / Shorti.
 
-## Unterschiede zur Original-App (3.30.2)
+## Unterschiede zur Original-App (3.30.3)
 
 - **Einfache Maske für alle Patienten**, „→ Intensivpatient“ im Kopf schaltet nur diesen Patienten auf die ausführliche Intensiv-Maske mit allen Reitern; „→ einfache Maske“ zurück. Auch bei Aufnahme und in den Stammdaten wählbar (Maske: einfach / Intensiv). Intensivpatienten tragen „ITS“ im Zimmerplan und in der Bettenleiste. Hinweis „Intensivpflichtig?“ bei ≥ 20 % VKOF, invasiver Beatmung, Katecholaminen, CiCa oder aktivem PiCCO.
 - **Einfache Maske**: In dieser Schicht | Weiteres Procedere | Besonderheiten, Status heute (Atmung Raumluft/O2 l/min/HFNC/NIV, Katecholamine, Vitalparameter, Schmerz, Mobilisation, Kost, Ausscheidung, Drainagen, Wunde), To-Do, Übergabe, Medikation, Labor, Infektio (mit vollständiger Infektionskarte zum Aufklappen), Rücksprachen, gesamte Geschichte, Verlegung, Lappenkontrolle.
