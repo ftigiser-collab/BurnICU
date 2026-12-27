@@ -1,6 +1,6 @@
 # BurnICU — V1 Schicht- und Übergabeliste
 
-Version 3.29.7 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
+Version 3.30.0 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
 Adresse: https://ftigiser-collab.github.io/BurnICU/
 
 Daten bleiben ausschließlich lokal auf dem Gerät (Browserspeicher). Arbeitsdokument, keine Patientenakte — Aliasnamen verwenden.
@@ -14,6 +14,13 @@ Die Dateien sind kein Installationspaket — installiert wird die App erst von d
    `index.html`, `sw.js`, `version.json`, `manifest.webmanifest`, `v1-alt.html`, `README.md`
    Gleichnamige Dateien werden ersetzt. Der Ordner `icons/` bleibt unverändert, er ist schon im Repo.
 3. „Commit changes“. Nach 1–2 Minuten ist die neue Version unter der Adresse oben online (Settings → Pages: Branch `main`, `/ (root)`).
+
+## Neu in 3.30.0
+
+- **Blatt: Konsile.** Auge, Uro, Neuro und Psychiatrie zum Antippen (andere Abteilungen frei). Danach Fragestellung, „Mitbeurteilung“ und Stand: gestellt, Kollege kommt am (Datum) oder noch anrufen. „Noch anrufen“ steht von selbst in den To-dos, „angerufen“ dort setzt das Konsil auf „gestellt“.
+- Die Konsile sind dieselben Einträge wie die Rücksprachen in ITS und Shorti: Sie erscheinen auch im Reiter To-Do, im Druck „Schicht & Übergabe“ und im Arztbrief. Noch nicht angeforderte heißen im Brief „vorgesehen, noch nicht angefordert“.
+- **Blatt: Ernährung unter Infektio.** Der Ernährungsbereich der Hauptansicht (laufende Zufuhr, Produktauswahl, Bedarf und Defizit, SOP-Vorschläge) samt Ernährungsrechner, aufklappbar.
+- Auf dem Ausdruck neue Zeile mit Ernährung (Zufuhr, kcal und Protein mit Deckung, Stand) und Konsilen (Fragestellung, Stand zum Ankreuzen). Beide Kästen lassen sich wie jeder Parameter entfernen.
 
 ## Neu in 3.29.7
 
