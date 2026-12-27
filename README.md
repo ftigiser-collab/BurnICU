@@ -1,6 +1,6 @@
 # BurnICU — V1 Schicht- und Übergabeliste
 
-Version 3.29.3 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
+Version 3.29.4 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
 Adresse: https://ftigiser-collab.github.io/BurnICU/
 
 Daten bleiben ausschließlich lokal auf dem Gerät (Browserspeicher). Arbeitsdokument, keine Patientenakte — Aliasnamen verwenden.
@@ -14,6 +14,11 @@ Die Dateien sind kein Installationspaket — installiert wird die App erst von d
    `index.html`, `sw.js`, `version.json`, `manifest.webmanifest`, `v1-alt.html`, `README.md`
    Gleichnamige Dateien werden ersetzt. Der Ordner `icons/` bleibt unverändert, er ist schon im Repo.
 3. „Commit changes“. Nach 1–2 Minuten ist die neue Version unter der Adresse oben online (Settings → Pages: Branch `main`, `/ (root)`).
+
+## Neu in 3.29.4
+
+- **Blatt blendet Überflüssiges aus:** ohne Beatmungsgerät (Raumluft, O2-Brille/-Maske, HFNC, feuchte Nase) verschwinden PEEP und DU; steht Noradrenalin auf „kein“, verschwinden Vasopressin und Dobutamin (außer dort ist ein Wert eingetragen). Leere Felder blenden nichts aus. Zurückholen über „wieder einblenden“ bzw. „+ Parameter“.
+- **Diurese mit Diuretika im selben Feld:** Lasix-Perfusor (mg/h und ml/h, ohne Umrechnung, da keine Konzentration hinterlegt ist), Lasix i.v. und Torem mit Dosis. Ohne Auswahl stehen die drei klein zum Einkreisen auf dem Ausdruck.
 
 ## Neu in 3.29.3
 
