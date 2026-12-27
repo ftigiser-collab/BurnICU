@@ -1,6 +1,6 @@
 # BurnICU — V1 Schicht- und Übergabeliste
 
-Version 3.29.0 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
+Version 3.29.1 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
 Adresse: https://ftigiser-collab.github.io/BurnICU/
 
 Daten bleiben ausschließlich lokal auf dem Gerät (Browserspeicher). Arbeitsdokument, keine Patientenakte — Aliasnamen verwenden.
@@ -15,6 +15,12 @@ Die Dateien sind kein Installationspaket — installiert wird die App erst von d
    Gleichnamige Dateien werden ersetzt. Der Ordner `icons/` bleibt unverändert, er ist schon im Repo.
 3. „Commit changes“. Nach 1–2 Minuten ist die neue Version unter der Adresse oben online (Settings → Pages: Branch `main`, `/ (root)`).
 
+## Neu in 3.29.1
+
+- **Arztbrief übernimmt „Verlauf bisher“ vom Patientenblatt**, getrennt in „Interventionen“ und „Sonstige Besonderheiten“ — eigener Abschnitt nach „Aufnahme“, in beiden Brief-Varianten. Links in der Briefansicht lässt sich jede Zeile abwählen.
+- Keine Dopplungen: Interventionen ohne Datum, die schon unter „Operationen und Interventionen“ stehen, werden nicht noch einmal genannt. „Aufnahme über Schockraum“ und „Zuverlegung“ füllen den Aufnahmesatz.
+- Intubation, Extubation und Re-Intubation stehen in der Auswahl jetzt bei „Interventionen bisher“.
+
 ## Neu in 3.29.0
 
 - **Drucken → „Patientenblatt A4“:** eine DIN-A4-Seite je Patient zum handschriftlichen Arbeiten, dezent farbig getrennte Kästen: Name/Alter, Aufnahmediagnose, aktuelles Problem, relevante VE, Zeitachse (Verlauf und Interventionen bisher → Ziel aktuell → nächste Intervention), Neuro, Beatmung, Kreislauf, Niere, Antikoagulation, Infektio, To-dos Schicht, Übergabe.
@@ -23,7 +29,7 @@ Die Dateien sind kein Installationspaket — installiert wird die App erst von d
 - Eingetragene Messwerte gelten nur für die laufende Schicht (ohne Schichtstart 16 h), damit keine alten Werte gedruckt werden; Problem, Verlauf, Ziel und To-dos bleiben bis „Einträge leeren“. Gespeichert unter `p.pblatt`.
 - **Eigene Eingabemaske „Blatt“** (Knopf „→ Blatt“ im Patientenkopf, wie Shorti, gilt je Patient; auch in den Stammdaten unter Ansicht): alle Felder des Blatts mit Auswahl, freiem Text und Pfeilen, Infektio-Karte für Keim und AB, „Blatt drucken“ direkt aus der Maske. In der nächsten Schicht steht der letzte Wert grau im Feld, eine neue Zahl setzt den Pfeil automatisch, „=“ übernimmt den alten Wert. „Meine Schicht“ hat einen eigenen Abschnitt „Blatt“.
 - **IMC-Ansicht entfällt** (ersetzt durch „Blatt“). Patienten, die bisher auf IMC standen, öffnen in der ITS-Ansicht; Tagescheck-Einträge, Rücksprachen und Verlegungsplanung stehen dort unter Organe & Therapie bzw. Devices & Orga.
-- Was auf dem Blatt steht, bleibt beim Wechsel sichtbar: aufklappbar „Vom Patientenblatt“ in ITS, Shorti und einfacher Maske und als Zeile „Blatt“ im Druck „Schicht & Übergabe“. In Fokus, Labor und Arztbrief fließt es nicht ein.
+- Was auf dem Blatt steht, bleibt beim Wechsel sichtbar: aufklappbar „Vom Patientenblatt“ in ITS, Shorti und einfacher Maske und als Zeile „Blatt“ im Druck „Schicht & Übergabe“. In Fokus und Labor fließt es nicht ein.
 - Leere Blätter ohne Patient, Patienten einzeln abwählbar, Abkürzungslegende nur für das, was auf dem Blatt vorkommt. Viel Text verkleinert zuerst den Schreibraum, dann die Schrift; passt es trotzdem nicht, läuft das Blatt auf eine zweite Seite, statt etwas abzuschneiden.
 - Die Leiste der Druckarten bricht auf schmalen Bildschirmen um, statt Einträge abzuschneiden.
 
