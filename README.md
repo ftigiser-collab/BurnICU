@@ -1,6 +1,6 @@
 # BurnICU — V1 Schicht- und Übergabeliste
 
-Version 3.30.3 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
+Version 3.31.0 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
 Adresse: https://ftigiser-collab.github.io/BurnICU/
 
 Daten bleiben ausschließlich lokal auf dem Gerät (Browserspeicher). Arbeitsdokument, keine Patientenakte — Aliasnamen verwenden.
@@ -14,6 +14,12 @@ Die Dateien sind kein Installationspaket — installiert wird die App erst von d
    `index.html`, `sw.js`, `version.json`, `manifest.webmanifest`, `v1-alt.html`, `README.md`
    Gleichnamige Dateien werden ersetzt. Der Ordner `icons/` bleibt unverändert, er ist schon im Repo.
 3. „Commit changes“. Nach 1–2 Minuten ist die neue Version unter der Adresse oben online (Settings → Pages: Branch `main`, `/ (root)`).
+
+## Neu in 3.31.0
+
+- **Patientenblatt: 4 Patienten pro DIN A4.** Unter „Drucken“ → „Patientenblatt A4“ umschaltbar zwischen „1 pro A4“ und „4 pro A4“, die Wahl wird gemerkt. Dieselben Felder in klein, Legende einmal je Seite für alle vier.
+- Passt ein Patient auch klein gesetzt nicht in ein Viertel, bekommt er eine halbe Seite; es wird nichts abgeschnitten.
+- „Blatt drucken“ aus der Eingabemaske druckt weiterhin eine ganze Seite.
 
 ## Neu in 3.30.3
 
