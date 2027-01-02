@@ -1,6 +1,6 @@
 # BurnICU — V1 Schicht- und Übergabeliste
 
-Version 3.31.2 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
+Version 3.32.0 · Offline-fähige Web-App (PWA) für die Verbrennungs-Intensivstation V1.
 Adresse: https://ftigiser-collab.github.io/BurnICU/
 
 Daten bleiben ausschließlich lokal auf dem Gerät (Browserspeicher). Arbeitsdokument, keine Patientenakte — Aliasnamen verwenden.
@@ -14,6 +14,14 @@ Die Dateien sind kein Installationspaket — installiert wird die App erst von d
    `index.html`, `sw.js`, `version.json`, `manifest.webmanifest`, `v1-alt.html`, `README.md`
    Gleichnamige Dateien werden ersetzt. Der Ordner `icons/` bleibt unverändert, er ist schon im Repo.
 3. „Commit changes“. Nach 1–2 Minuten ist die neue Version unter der Adresse oben online (Settings → Pages: Branch `main`, `/ (root)`).
+
+## Neu in 3.32.0
+
+- **Patientenblatt: Nicht Gewähltes wird nicht mehr gedruckt.** Lasix-Perfusor / Lasix i.v. / Torem, Jonosteril / Deltajonin sowie die Ankreuzzeilen bei den Konsilen stehen nur noch auf leeren Blättern. Bei eingetragenen Konsilen steht nur der aktuelle Stand.
+- **Alter aus den Stammdaten** wird in der Kurzinfo auch ohne „J.“ erkannt („58“, „58 m“, „m, 58“, „58a“).
+- **ITS-Tag im Kopf** von Blatt (1 und 4 pro A4) und Eingabemaske; Aufnahmetag = Tag 1.
+- **Krea und HS getrennt**, jeweils mit „unauffällig“ zum Antippen. Bisherige Werte wie „1,4 / 72“ verteilen sich von selbst auf beide Felder.
+- **Schrittmacher: Abfrage der Indikation** (auch „unbekannt“ oder frei) in den Vorerkrankungen und beim Rhythmus. Steht bei den Vorerkrankungen als „Schrittmacher / ICD (AV-Block III°)“.
 
 ## Neu in 3.31.2
 

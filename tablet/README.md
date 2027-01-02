@@ -2,7 +2,15 @@
 
 Adresse: https://ftigiser-collab.github.io/BurnICU/tablet/
 
-Alltagstaugliche Version der BurnICU-App (vorher „Tablet-Test“). Gleicher Stand wie BurnICU 3.31.2, nutzt **dieselben Daten** (gleicher Browserspeicher auf derselben Adresse) — was hier eingetragen wird, steht auch in der Original-App und umgekehrt. Eigener Offline-Speicher und eigenes Update.
+Alltagstaugliche Version der BurnICU-App (vorher „Tablet-Test“). Gleicher Stand wie BurnICU 3.32.0, nutzt **dieselben Daten** (gleicher Browserspeicher auf derselben Adresse) — was hier eingetragen wird, steht auch in der Original-App und umgekehrt. Eigener Offline-Speicher und eigenes Update.
+
+## Neu in 3.32.0
+
+- **Patientenblatt: Nicht Gewähltes wird nicht mehr gedruckt.** Lasix-Perfusor / Lasix i.v. / Torem, Jonosteril / Deltajonin sowie die Ankreuzzeilen bei den Konsilen stehen nur noch auf leeren Blättern. Bei eingetragenen Konsilen steht nur der aktuelle Stand.
+- **Alter aus den Stammdaten** wird in der Kurzinfo auch ohne „J.“ erkannt („58“, „58 m“, „m, 58“, „58a“).
+- **ITS-Tag im Kopf** von Blatt (1 und 4 pro A4) und Eingabemaske; Aufnahmetag = Tag 1.
+- **Krea und HS getrennt**, jeweils mit „unauffällig“ zum Antippen. Bisherige Werte wie „1,4 / 72“ verteilen sich von selbst auf beide Felder.
+- **Schrittmacher: Abfrage der Indikation** (auch „unbekannt“ oder frei) in den Vorerkrankungen und beim Rhythmus. Steht bei den Vorerkrankungen als „Schrittmacher / ICD (AV-Block III°)“.
 
 ## Neu in 3.31.2
 
@@ -101,7 +109,7 @@ Alltagstaugliche Version der BurnICU-App (vorher „Tablet-Test“). Gleicher St
 
 - **Shorti** (Kurzmaske für kurze Einsätze) und zwei neue Druckformate „Shorti · Schicht“ / „Shorti · Übergabe“ sowie der Infektionsteil auf Stand Infektio v4.6 — Details in der README der Original-App. In der Alltagsversion schalten „→ einfache Maske“ und „→ Intensivpatient“ zurück; in den Stammdaten: Maske einfach / Intensiv / Shorti.
 
-## Unterschiede zur Original-App (3.31.2)
+## Unterschiede zur Original-App (3.32.0)
 
 - **Einfache Maske für alle Patienten**, „→ Intensivpatient“ im Kopf schaltet nur diesen Patienten auf die ausführliche Intensiv-Maske mit allen Reitern; „→ einfache Maske“ zurück. Auch bei Aufnahme und in den Stammdaten wählbar (Maske: einfach / Intensiv). Intensivpatienten tragen „ITS“ im Zimmerplan und in der Bettenleiste. Hinweis „Intensivpflichtig?“ bei ≥ 20 % VKOF, invasiver Beatmung, Katecholaminen, CiCa oder aktivem PiCCO.
 - **Einfache Maske**: In dieser Schicht | Weiteres Procedere | Besonderheiten, Status heute (Atmung Raumluft/O2 l/min/HFNC/NIV, Katecholamine, Vitalparameter, Schmerz, Mobilisation, Kost, Ausscheidung, Drainagen, Wunde), To-Do, Übergabe, Medikation, Labor, Infektio (mit vollständiger Infektionskarte zum Aufklappen), Rücksprachen, gesamte Geschichte, Verlegung, Lappenkontrolle.
